@@ -7,7 +7,7 @@
 \setmathfont[version=bold]{XITSMath-Bold.otf}
 \usepackage{enumitem,titlesec}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={A near-quadratic minimum-cut bound for negative correlation in random spanning forests},pdfauthor={Zirun Nie},pdflang={en}}
+\hypersetup{pdftitle={A quadratic minimum-cut bound for negative correlation in random spanning forests},pdfauthor={Zirun Nie},pdflang={en}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6bp}
 \setlength{\emergencystretch}{2em}
@@ -41,15 +41,15 @@
 \numberwithin{equation}{section}
 \begin{document}
 \begin{center}
-{\bfseries\fontsize{18bp}{22bp}\selectfont A near-quadratic minimum-cut bound for negative correlation in random spanning forests\par}
+{\bfseries\fontsize{18bp}{22bp}\selectfont A quadratic minimum-cut bound for negative correlation in random spanning forests\par}
 \vspace{4pt}
 {\bfseries\fontsize{14bp}{18bp}\selectfont Zirun Nie}\\
 Qiuzhen College, Tsinghua University\\[5pt]
-Version 1.0, 31 December 2026
+Version 2.0, 31 December 2026
 \end{center}
 
 \textbf{Abstract.}
-We prove the weighted forest negative correlation conjecture of Grimmett and Winkler and of Kahn and Neiman whenever every nontrivial cut on $n$ vertices has weight at least $Cn^2\log(2n)$. The bound is uniform in all ratios of the edge weights. The previous large-fugacity theorem for general graphs fixes these ratios before increasing the fugacity. We approximate the normalized negative covariance by a polynomial of degree at most $n-2$ with nonnegative coefficients. In terms of the effective resistance diameter $t$ the relative error is $O(n\sqrt t)$ for $t\le c/n^2$, and a pair of subdivided chains attains this order jointly in $n$ and $t$. For a minimum cut of weight $\kappa$ the error is $O(n\sqrt{\log(2n)/\kappa})$ in the range above. The same chains give a lower bound of order $n/\sqrt\kappa$. The proof combines electrical path decompositions, Gaussian contractions in a forest integral and estimates on the overlap of one-step and two-step transitions.
+We prove the weighted forest negative correlation conjecture of Grimmett and Winkler and of Kahn and Neiman whenever every nontrivial cut on $n$ vertices has weight at least $Cn^2$. The bound is uniform in all ratios of the edge weights. The previous large-fugacity theorem for general graphs fixes these ratios before increasing the fugacity. We approximate the normalized negative covariance by a polynomial of degree at most $n-2$ with nonnegative coefficients. The relative error is $O(n/\sqrt{\kappa})$ for minimum cut $\kappa\ge Cn^2$, and $O(n\sqrt{t})$ for effective resistance diameter $t\le c/n^2$. A pair of subdivided chains attains both orders jointly in the graph size and the network parameter. To obtain the cut bound we retain the inner product between two voltage differences produced by Gaussian contractions and sum it over electrical paths by the energy identity.
 
 \section{Weighted spanning forests and the cut bound}
 
@@ -64,12 +64,12 @@ Isolated vertices count as components. Put $X_g=\one_{\{g\in F\}}$. The weighted
 There is an absolute $C$ such that if
 \[
  \kappa(w)=\min_{\varnothing\ne S\subsetneq V_G}
-          \sum_{g\in\partial S} w_g\ \ge Cn^2\log(2n),
+          \sum_{g\in\partial S} w_g\ \ge Cn^2,
 \]
 then $\Cov_w(X_e,X_f)\le0$ for every $e\ne f$. The covariance is strictly negative exactly when $e,f$ lie on a common cycle of the positive support. Two parallel edges count as a cycle.
 \end{theorem}
 
-Here $\partial S$ consists of the edges with exactly one endpoint in $S$. In particular the theorem applies when a single spanning tree has all weights at least $Cn^2\log(2n)$, with arbitrary nonnegative weights on the remaining edges.
+Here $\partial S$ consists of the edges with exactly one endpoint in $S$. In particular the theorem applies when a single spanning tree has all weights at least $Cn^2$, with arbitrary nonnegative weights on the remaining edges.
 
 For unit base weights, Huang \cite[Theorem~2.1]{huang} obtained a large-fugacity result for incident edges. Çiçeksiz and Ravichandran \cite[Theorems~1.4--1.5 and Corollary~1.7]{cr} studied the first two coefficients of the Rayleigh difference, including the case of zero transfer current. Their Example~4.13 shows that arbitrarily many leading coefficients can vanish.
 
@@ -77,7 +77,7 @@ Purbhoo \cite[Theorem~1.2]{purbhoo} gave a proof of the incident-edge case by st
 
 For large fugacity, a second preprint directed by Kortchemski \cite[Theorems~1.1--1.2]{k} proved that for each fixed graph and fixed positive $c$ the inequality holds at weights $w=\lambda c$ for all sufficiently large $\lambda$. The recursion there \cite[Corollary~5.3]{k} gives the first nonzero coefficient, with its order bounded by the distance between the two marked edges. The explicit sufficient threshold in \cite[Corollary~5.4]{k} contains the reciprocal of that coefficient of the Rayleigh difference. It can become arbitrarily large near a cancellation of the transfer current, even if every cut weight stays bounded away from zero. Theorem~1.3 of \cite{k} explains the role of uniformity in the graph size. A common fugacity bound independent of $n$, even for a restricted family of cubic graphs with unit base weights, would imply the full conjecture.
 
-Theorem~\ref{main} gives a threshold depending only on the graph size and the minimum cut. In the notation $w=\lambda c$, it suffices that $\lambda\kappa(c)\ge Cn^2\log(2n)$. The base weights can change with $\lambda$. The conjecture at arbitrary activities remains open.
+Theorem~\ref{main} gives a threshold depending only on the graph size and the minimum cut. In the notation $w=\lambda c$, it suffices that $\lambda\kappa(c)\ge Cn^2$. The base weights can change with $\lambda$. The conjecture at arbitrary activities remains open.
 
 \subsection{A uniform approximation by nonnegative terms}
 
@@ -109,7 +109,7 @@ under either of the following sets of hypotheses.
  \begin{array}{c|c|c}
  \text{normalization}&\text{range of }t&\eta\\ \hline
  \Delta(c)\le1 &0<t\le c_0/n^2 & n\sqrt t\\
- \kappa(c)\ge n-1 & 0<t\le c_0/(n\log(2n))&\sqrt{nt\log(2n)}
+ \kappa(c)\ge n-1 & 0<t\le c_0/n&\sqrt{nt}
  \end{array}
 \]
 The same conclusion holds with $P_b(t)$ in place of $W_b$, after changing the absolute constants. In fact $0\le W_b-P_b(t)\le C_0 nt W_b$.
@@ -126,11 +126,20 @@ The bound holds also with $P_b(t)$ in place of $W_b$.
 
 The relative error is unchanged by rescaling $(c,t)$ to $(s c, s t)$ for any $s>0$. Indeed $K,T$ scale by $s^{-1}$ and both approximations scale by $s^{-2}$, just as the normalized covariance does.
 
-The first row of Theorem~\ref{approx} is therefore sharp for the approximation \eqref{W}. In terms of $\kappa=\kappa(w)$ the second row gives relative error $O(n\sqrt{\log(2n)/\kappa})$ by taking $t=(n-1)/\kappa$ and $c=tw$. The lower bound in Theorem~\ref{optimal} has order $n/\sqrt\kappa$ on the examples, leaving a factor $\sqrt{\log(2n)}$. The lower bound concerns the approximation error. Both graph families used to prove it have strictly negative covariance.
+Both rows of Theorem~\ref{approx} are sharp for the approximations \eqref{W}. Indeed the first gives relative error $O(n\sqrt{\Delta(w)})$ by taking $t=\Delta(w)$ and $c=tw$. For the second take $t=(n-1)/\kappa(w)$ and $c=tw$, obtaining $O(n/\sqrt{\kappa(w)})$. On the examples of Theorem~\ref{optimal} both expressions have order $n\sqrt t$ in the original normalization. The lower bound concerns the approximation error. Both graph families used to prove it have strictly negative covariance.
+
+\begin{corollary}\label{every}
+For each $n\ge6$ and every $\kappa\ge Cn^2$ there is a simple graph with $\kappa(w)=\kappa$ on which the relative errors for $W_b$ and $P_b$ are both at least $c n/\sqrt\kappa$. For each $n\ge6$ and every $0<\delta\le c'/n^2$ there is a simple graph with $\Delta(w)=\delta$ on which both errors are at least $c n\sqrt\delta$. All constants are absolute.
+\end{corollary}
+\begin{proof}
+Take $m=3\lfloor(n-3)/3\rfloor+2$, so $1\le n-m\le3$, and start with the graph of Theorem~\ref{optimal} on $m$ vertices. For the prescribed cut use $t=2/\kappa$ and attach a path with $n-m$ new vertices and every edge of conductance two at the root. Its edges are bridges, so the minimum cut of $c$ is now two. Its diameter is bounded by $1+3/2$, so by rescaling to diameter one we can use \eqref{W} for sufficiently small $t$. For the prescribed diameter use $t=\delta$ and attach a path on the same number of new vertices at an endpoint of a diameter of $c$. Give the path total resistance $1-\Delta(c)$, which is positive since the construction in Section~\ref{jointsharp} gives $\Delta(c)\le7/8$. The new diameter of $c$ is one by the series law.
+
+In either case the new edges are independent of the old forest. A current between original vertices has constant voltage along the added path. Thus the original rows of $T$ have zero entries in the new columns, and the old entries of $h$ and $T$ stay fixed. The exact covariance and $W_b$ are unchanged. The longer truncation lies between the old truncation and $W_b$, and hence differs from $W_b$ by $O(mt W_b)$ by Lemma~\ref{walks}. Taking $C$ sufficiently large and $c'$ sufficiently small proves both assertions.
+\end{proof}
 
 The constant coefficient is $h_b^2$, the squared voltage drop across $f$ for one unit of current from $b$ to $a$. If this vanishes, the next term tests a family of voltages. For fixed $c$ the first nonzero term suffices as $t\downarrow0$. When $h_b$ is of order $\sqrt t$, both terms can be of order $t$. A relative estimate must continue to work through this change of scale and through successive changes of the same kind. Section~\ref{sharp} gives a graph where the relative error in \eqref{target} is $\frac15\sqrt t+O(t)$.
 
-Our proof uses the response of the forest integral to a change in $c_f$. Two integrations by parts give a linear equation with the positive matrix $T$ and a remainder. The main difficulty is to bound this remainder by the local size of the solution, even at vertices with tiny voltage. We normalize differences by electrical resistance, then shorten flow paths in decreasing order of that local size. The correction at each shortening is alternating in three vertices. Its first derivative still contains a difference. The minimum cut controls a second moment of edge resistances. To exploit that bound we keep the unpaired part of a word in Gaussian Wick form in every degree. A large term with only one letter left can then be summed over an entire current before any absolute values are taken. After these contractions the error involves a direct transition and a two-step transition sharing their endpoint. We bound their overlap by the expected increase of a bounded function along a walk.
+Our proof uses the response of the forest integral to a change in $c_f$. Two integrations by parts give a linear equation with the positive matrix $T$ and a remainder. The main difficulty is to bound this remainder by the local size of the solution, even at vertices with tiny voltage. We normalize differences by electrical resistance, then shorten flow paths in decreasing order of that local size. The correction at each shortening is alternating in three vertices. Its first derivative still contains a difference. The minimum cut controls a second moment of edge resistances. To exploit that bound we keep the unpaired part of a word in Gaussian Wick form in every degree. A large term with only one letter left can then be summed over an entire current before any absolute values are taken. After these contractions the error involves a direct transition and a two-step transition sharing their endpoint. We bound their overlap by the expected increase of a bounded function along a walk. One further loss arises from large currents at many different scales. Section~\ref{quadratic} removes it by keeping the scalar product between a pair of normalized differences until the currents have been summed.
 
 \subsection{Deduction of the minimum-cut theorem}
 
@@ -1035,6 +1044,8 @@ Multiply by the expected visits to the singletons and apply \eqref{motion}. This
 
 \section{Relative control of the response}
 
+Write $\mathcal R_\xi^{\rm err}=H_\xi-h_\xi^2-t(TH)_\xi$, so that $H-W=V\mathcal R^{\rm err}$. We first estimate this difference by summing the two currents separately. Proposition~\ref{quadraticrem} below gives a sharper estimate when the cut condition holds.
+
 \begin{proof}[Proof of Theorem~\ref{approx}]
 Fix $\xi\in\mathcal I$ and set $p=K\xi$. First,
 \[
@@ -1071,7 +1082,7 @@ Since $W=V\sqr h$, Lemmas~\ref{walks} and \ref{propagate} now give
  \lesssim K_0\left(nt\chi\log(2n)+\sqrt{nt}\,\chi
                   +\sqrt{nt\log(2n)}\right) S_\xi .
 \]
-For $\Delta(c)\le1$ and $t\le c_0/n^2$, use $\chi\le\sqrt n$ and $\log(2n)\lesssim\sqrt n$. The parenthesis is $O(n\sqrt t)$. For $\kappa(c)\ge n-1$ and $nt\log(2n)\le c_0$, use $\chi\le\sqrt5$ from Lemma~\ref{resmoment}. The parenthesis is then $O(\sqrt{nt\log(2n)})$. In the notation of Theorem~\ref{approx}, both estimates are
+For $\Delta(c)\le1$ and $t\le c_0/n^2$, use $\chi\le\sqrt n$ and $\log(2n)\lesssim\sqrt n$. The parenthesis is $O(n\sqrt t)$. For $\kappa(c)\ge n-1$ and $nt\le c_0$, apply instead Proposition~\ref{quadraticrem}, which gives $|H-W|\le V|\mathcal R^{\rm err}|\lesssim K_0\sqrt{nt}\,S$. In the notation of Theorem~\ref{approx}, both estimates are
 \begin{equation}\label{near}
  |H_\xi-W_\xi|\lesssim \eta(1+N_0) S_\xi.
 \end{equation}
@@ -1084,6 +1095,589 @@ Apply \eqref{near} and $0\le W_\xi\le W^\epsilon_\xi\le2S_\xi$ to these three te
  N_0\lesssim1+\eta(1+N_0).
 \]
 Decreasing the absolute $c_0$ once more gives $N_0\lesssim1$ independently of $\epsilon$. In \eqref{near} set $\xi=\oei_b$ and let $\epsilon\downarrow0$. Then $S_{\oei_b}\to W_b$, proving \eqref{target} by Lemma~\ref{grass}, including the case $W_b=0$. The truncation bound in Lemma~\ref{walks} gives the assertion for $P_b$.
+\end{proof}
+
+\section{The quadratic minimum-cut estimate}\label{quadratic}
+
+In this section assume $\kappa(c)\ge n-1$ and $nt\le c_0$ with $c_0$ sufficiently small. In particular $\chi\le\sqrt5$. Put $L_n=\log(2n)$ and $\theta=uL_n^2+1/n$. The logarithmic loss in Lemma~\ref{propagate} comes from summing the sizes of two cubic currents independently. The only terms requiring the full first moments of both currents will carry an inner product in the resistance metric.
+
+\subsection{Counting the intervals of a path}
+
+In Lemma~\ref{median} one may control several costs at once. Given at most three strictly positive additive costs, choose a median edge for each of them. Recursively process the open intervals between or outside the selected edges, then combine the resulting pieces in at most six steps. Each child interval has at most half of each cost of its parent. Thus the square-root estimate of that lemma holds separately for each cost. For cost $a$ the number of charges involving a fixed original edge $g$ in an interval of total cost $S$ is at most $C\log(2S/a_g)$ by halving along the chain of intervals. This bound remains valid when initial edges stand for groups of original edges with additive costs. The reserved endpoint steps of Proposition~\ref{flow} cost at most two more charges.
+
+Use this rule with $w^*$, unit original edge counts and one further cost below. Each original edge occurs $O(L_n)$ times per level. The total mass of alternating terms per level for any unit $K$-norm charge is therefore
+\begin{equation}\label{perlevel}
+ O\Big(L_n\sum_g c_g|\nabla_g p| R_g\Big)=O(L_n)
+\end{equation}
+by $d^2\le\sum_{\mathcal J}R_g$ and \eqref{twocomp}.
+
+\begin{lemma}\label{newmass}
+For $\alpha=(\oei_x-\oei_y)/d_0$ normalized as in Section~3 and $D=\max(r_x,r_y)/d_0$, the decomposition of Proposition~\ref{flow} can be chosen with
+\[
+ \begin{aligned}
+ t\sum_j|m_j|&\lesssim u,&
+ t\sum_j|m_j| L_j\sigma_j&\lesssim b_*D,\\
+ \sum_{j\ {\rm ordinary}}|m_j|&\lesssim\sqrt n,&
+ \sigma_j&\le D\text{ for ordinary terms}.
+ \end{aligned}
+\]
+In addition, $t\sum_{j\ {\rm alternating}} |m_j|\lesssim u\theta$.
+For every potential $v$ of energy at most one, let $\eta_j(v)$ denote its oscillation on the $j$th alternating triple. Then
+\begin{equation}\label{osccharge}
+ t\sum_{j\ {\rm alternating}}|m_j|\sigma_j
+                  \frac{\eta_j(v)}{d_j}
+ \lesssim u L_n D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $d_0<n^{-2}$, the maximum principle gives $|\nabla_g K\alpha|\le\rr_c(x,y)/d_0\le d_0$. Use the original decomposition. The total mass of alternating terms is at most $n d_0\sum_g c_g R_g\le1$. The ordinary terms and first moment satisfy the bounds in Proposition~\ref{flow} up to the absolute conversion factors for normalized differences.
+
+Otherwise put $r_0=d_0D$. Stop the decreasing-level procedure once the remaining internal radii are at most $r_0/\sqrt n$, processing exactly the levels with $2^s>r_0/(2\sqrt n)$. Erase the remaining vertices by sweeping from one endpoint to the other as in Lemma~\ref{localized}, at scale $D$. The last edge touching the other endpoint is treated once. The radius part of the cost per path before multiplying by its strength is at most $C(\sqrt n+1)d_0$ and the strengths sum to $1/d_0$. The resistance part costs $O(\sqrt n)$ by disjointness.
+The alternating terms of scale at most $n^2D$ use only $O(L_n)$ levels because $d_0\ge n^{-2}$, and hence have mass $O(L_n^2)$ by \eqref{perlevel}. For the remaining terms the first moment of Proposition~\ref{flow} gives $t\sum |m_j|\lesssim \sqrt n\,u D/(n^2 D)\le u/n$. This proves the first bounds since $t(\sqrt n+L_n^2)\lesssim u$.
+
+For \eqref{osccharge} the summand without $t$ is $\gamma r_j\eta_j(v)$, where $r_j$ denotes the largest radius of the triangle. Bound the oscillation by the sum of $|\nabla_g v|$ over its interval of original edges. At each level a given edge is charged at most $C L_n$ times, and summing $2^s$ over the possible levels costs $O(r_g)$. Thus the left side is bounded by
+\[
+ C t L_n\sum_g c_g|\nabla_g K\alpha| r_g|\nabla_g v|
+ \lesssim u L_n D
+\]
+by \eqref{local} and Cauchy--Schwarz.
+\end{proof}
+
+\subsection{Two weighted sums for the original source}
+
+Now fix $\xi\in\mathcal I$, put $p=K\xi$ and $D_*=\max_{i\in\supp\xi}r_i$. Recall $B_i^*, U_\xi^*$ from \eqref{load}. Define
+\[
+ B_i^R=\frac{u}{r_i}\sum_g c_g|\nabla_g K\oei_i| r_g R_g,\qquad
+ U_\xi^R=\sum_{i\in\supp\xi} r_i^2 (B_i^R)^2 .
+\]
+Use $s_\zeta,d_\zeta$ from the proof of Lemma~\ref{propagate} with the masses $\lambda_x^*$. Set
+\[
+ U_\xi^d=\sum_{i\in\supp\xi}r_i^2(1+d_i).
+\]
+
+\begin{lemma}\label{propnew}
+One has
+\[
+ VU^d\lesssim n S,\qquad VU^R\lesssim L_n S .
+\]
+\end{lemma}
+\begin{proof}
+The first bound on singleton contributions follows from \eqref{motion} and the row sum bound on $Y$ of Section~7. For the second, take the cumulative function and expected increase for $\lambda_x$ instead of $\lambda_x^*$, and denote these by $s^R,d^R$. By Cauchy--Schwarz, $(B_i^R)^2\lesssim1$ and edges with $r_g\le r_i$ contribute $O(u)$ to $B_i^R$, since $\sum c_g R_g^2\le4$. For the others use
+\[
+ \sum_{g:\,r_g>r_i}\frac{c_g R_g^2}{1/n+s_{y(g)}^R-s_i^R}
+ \le \int_0^8\frac{dx}{1/n+x}\lesssim L_n
+\]
+by the same grouping as in Section~7. Here $y(g)$ is the endpoint with larger radius, ties broken arbitrarily. Pairing this with $Q_{ig}$ as in Lemma~\ref{propagate} gives $(B_i^R)^2\lesssim L_n(1/n+d_i^R)$ since $t\le 1/n$. By \eqref{motion}, now with total mass at most eight,
+\[
+ \sum_{\zeta}Y_{\xi\zeta}(1/n+d_\zeta^R)\lesssim S_\xi/W_\xi^\epsilon.
+\]
+This proves the second bound for singleton contributions. For either vector $U$ above, $TU\le2T\Pi U$ gives $VU\le U+2V\Pi U$. The initial term is controlled by $d_i\le4n$ and $(B_i^R)^2\lesssim1$, respectively.
+\end{proof}
+
+For each singleton column $i\in\supp\xi$ assign a further weight to every original edge,
+\[
+ a_{ig}=
+ \begin{cases}
+ 1+s_{y(g)}-s_i,&r_g>r_i,\\
+ n,&r_g\le r_i .
+ \end{cases}
+\]
+The following estimates will be useful.
+\begin{equation}\label{edgeweights}
+ \begin{aligned}
+ \sum_g Q_{ig}a_{ig}&\lesssim1+d_i,\\
+ \sum_g c_gR_g\,\frac{\log^4(2a_{ig})}{a_{ig}^2}&\lesssim1,\qquad
+ \sum_{g\ {\rm on\ a\ simple\ path}}a_{ig}^{-2}\lesssim1 .
+ \end{aligned}
+\end{equation}
+The first follows from the edge assignment of Section~7 and $nt\le1$. For upward edges the second follows by bounding $\log^4(2a)/a^2$ by $Ca^{-3/2}$ for $a\ge1$, grouping by the larger radius and integrating $(1+x)^{-3/2}$. For the other edges use $\sum c_gR_g=n-1$. To see the last bound, note that $\lambda_x^*\ge1$ for each nonroot vertex. Indeed the energy of a unit current from $x$ to a neighbor is at least the reciprocal of the weighted degree at $x$, by Cauchy--Schwarz on incident edges. Each vertex is assigned at most two path edges. The upward terms are therefore bounded by twice the integral of $(1+x)^{-2}$, and the remaining terms cost at most $1/n$.
+
+\begin{lemma}\label{layernew}
+For $p=K\xi$, use the third median cost $a_{ig}^{-2}$ for the paths of each column $i$. There are decompositions with all ordinary pieces of scale at most $D_*$ and
+\begin{equation}\label{layerbds}
+ \begin{aligned}
+ \sum_{j\ {\rm ordinary}} |m_j|&\lesssim L_n,\qquad
+ \sum_{\sigma_j\le D_*}|m_j|\lesssim L_n^2,\\
+ \sum_{j\ {\rm alternating}} |m_j|\sigma_j L_j
+ &\lesssim \sqrt{U_\xi^*}/u,\\
+ \sum_{j\ {\rm alternating}} |m_j|\sigma_j d_j
+ &\lesssim L_n\sqrt{U_\xi^R}/u .
+ \end{aligned}
+\end{equation}
+For two alternating terms $j,k$ write
+\[
+ \rho_{jk}=\max_{b,b'}\frac{|b^T K b'|}{d_jd_k},
+\]
+where $b$ and $b'$ range over the differences of two vertex charges on the respective triangles. For two decompositions so obtained,
+\begin{equation}\label{parsecharge}
+ \sum_{j,k\ {\rm alternating}} |m_j m_k|\sigma_j\sigma_k\rho_{jk}
+ \lesssim U_\xi^d/u^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+As in Lemma~\ref{localized}, treat singleton columns separately. Erase through the levels $2^s>D_*/(2n)$. On a fixed path, ordinary steps up to this point can occur only at the source and at most twice per level below its radius. There are at most $C L_n$ such steps. Each costs a constant times the path strength, since all radii in such a step are at most $D_*$.
+
+The remaining internal vertices have radii at most $D_*/n$. Keep the first and last of them, and process the internal interval between these two by the median rule, ignoring levels. For these steps choose the divisor
+\[
+ d=\max\{1/n,\min(1,\sqrt{\textstyle\sum_{\mathcal J}R_g})\}.
+\]
+Divide two differences by $d$ as in the triangle expansion. This gives ordinary terms of scale at most $D_*$. Their total mass is $O(L_n)$ by the interval count in \eqref{perlevel}, plus at most $O(n/n^2)$ for the added floor since the path strengths in a column sum to one. The last two endpoint steps contribute $O(1)$. The alternating terms of scale at most $D_*$ occur in $O(L_n)$ levels, so \eqref{perlevel} proves the rest of the first line of \eqref{layerbds}.
+
+The next line follows from \eqref{singleflow}. For the last one, sum $\gamma r_j d_j^2\le\gamma r_j\sum_{\mathcal J} R_g$. Each original edge occurs $O(L_n)$ times per level and the sum of $2^s$ over possible levels is bounded by $2r_g$. Summing over paths yields the claimed bound.
+
+For \eqref{parsecharge} fix the columns $i,i'$ of the two paths. Each maximizing difference $b$ is the signed sum of consecutive original differences $b_g$ along a subinterval of the path. Since $|m_j|\sigma_j/d_j=\gamma r_j$ for an alternating term, we can sum along both subintervals before using absolute values on the individual original edge pairings. At each level a given edge $g$ occurs at most $C\log(2a_{ig})$ times, using the third median and the last bound of \eqref{edgeweights}. Summing the possible radii over levels as before bounds the contribution of these columns by a constant times
+\[
+ \sum_{g,f}
+ c_g|\nabla_g K\oei_i|r_g\log(2a_{ig})
+ c_f|\nabla_f K\oei_{i'}|r_f\log(2a_{i'f})
+ |b_g^T K b_f| .
+\]
+Here $f$ denotes a summation edge.
+Apply Cauchy--Schwarz, putting $\sqrt{Q_{ig}a_{ig}Q_{i'f}a_{i'f}}$ in the first factor. The sum of its squares is $O((1+d_i)(1+d_{i'}))$. With $l_{ig}=\log^2(2a_{ig})/a_{ig}$, the other squared sum, apart from $(r_i r_{i'}/u^2)^2$, is bounded by
+\[
+ \sum_{g,f} c_g c_f (b_g^T K b_f)^2 l_{ig}l_{i'f}
+ \le \frac12\sum_g c_g R_g (l_{ig}^2+l_{i'g}^2)\lesssim1 .
+\]
+Indeed $\sum_f c_f (b_g^T K b_f)^2=R_g$ by the energy identity. Apply \eqref{edgeweights} and sum over the at most four pairs of columns. This proves \eqref{parsecharge}.
+\end{proof}
+
+\subsection{A bound for the marked field}
+
+\begin{lemma}\label{sharpfield}
+For $p=K\xi$,
+\[
+ |\la\gb A_p\ra|+|\la B_p G\ra|
+ \lesssim L_n\sqrt{S_\xi}+\sqrt{U_\xi^*}+L_n\sqrt{U_\xi^R}/u .
+\]
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{layernew}. Ordinary terms cost $O(L_n D_*)$ by Lemma~\ref{odd}. Each alternating cubic $U$ of scale $\sigma=r/d$ is a bounded sum of terms $a x y$ with $a$ raw and $x,y$ normalized differences of divisor $d$ on its triangle. Its linear contraction $\mathcal L U$ is a bounded combination of raw letters there. Indeed in the formula for $\tau$ on the oriented three-cycle the coefficients are differences of entries of $K$ bounded by a constant times $d^2$ before division by $d^2$.
+Thus the linear part costs $O(r)$.
+
+In the expectation of the Wick part remove the raw letter $a$ first. The simultaneous derivative on $G$ or $\gb$ carries a factor $t$ by the table in Lemma~\ref{odd}. By that lemma it costs $O(t\sigma)$, and the remaining derivative has coefficient at most $r$ and costs $O(r)$ by Lemma~\ref{mom}. Corrections on $x,y$ cost $O(t\sigma)$ by \eqref{corr}. For the cubic interaction generated by $a$, use Lemmas~\ref{odd} and \ref{newmass}. Its cost is
+\[
+ O\Big(t\sum_j |m_j|(\sigma+\sigma_j)\Big)
+ \lesssim u\sigma+r .
+\]
+Summing $O((u+d)\sigma)$ over alternating terms by \eqref{layerbds} proves the result.
+\end{proof}
+
+
+
+
+\subsection{Elementary letters and two marks}
+
+We now estimate a pair of alternating insertions before summing over
+their triangles. All words in the argument have bounded length.
+We use Proposition~\ref{bounds} throughout, so $N+N_1+J\lesssim K_0$.
+An elementary letter is a raw letter or a normalized difference.
+For a triangle $T$ write $r_T,d_T,L_T,\sigma_T=r_T/d_T$ for its
+parameters, and put
+\[
+ a_T(\beta)=\frac{\osc_T K\beta}{d_T}.
+\]
+We use a letter also for its charge in this notation. For an elementary
+letter of scale $E$, \eqref{eta} gives
+\[
+ a_T(\beta)\lesssim 1,\qquad u r_T a_T(\beta)\lesssim L_T E .
+\]
+If $\beta$ is a difference with divisor $d$, then
+$\|K\beta\|_\infty\le d$ by the maximum principle. By symmetry of $K$
+this gives $a_T(x)\le d_T$ for a raw letter $x$.
+
+Write $I_\alpha$ for the cubic current in the removal of $\alpha$,
+of either species. In its decomposition from Lemma~\ref{newmass} put
+$w_j=t|m_j|$. We use the following consequences of the interval count
+\eqref{perlevel}, Lemma~\ref{newmass} and \eqref{osccharge} for a source
+of scale $E$ and a letter $\beta$ of $K$-norm at most one.
+\begin{equation}\label{pairmass}
+ \begin{aligned}
+ \sum_j w_j&\lesssim u,&
+ \sum_{j\ {\rm alternating}} w_j&\lesssim u\theta,\\
+ \sum_jw_j L_j\sigma_j&\lesssim E,&
+ \sum_{j\ {\rm alternating}} w_j\sigma_j a_j(\beta)&\lesssim u L_n E .
+ \end{aligned}
+\end{equation}
+Here $a_j$ refers to the triangle of $U_j$. Ordinary pieces have
+$\sigma_j\le E$ and $L_j=1$. We keep the signed coefficients $tm_j$
+whenever we invoke a bound for a sum of currents.
+
+\begin{lemma}\label{pairmarks}
+Let $M$ consist of the marks in \eqref{marked} with parameters
+$r\le\sigma$. Let $O$ consist of elementary letters of scale at most
+$E\le\sigma$. If there is one mark and $|O|=1$ or $3$, or if there
+are two marks and $|O|=2$, then
+\[
+ |C(\mathcal W(O)M)|\lesssim K_0\sigma(E+tr).
+\]
+\end{lemma}
+\begin{proof}
+For $E\ge r$ insert any raw mark into the Wick group and use \eqref{N}.
+For $E<r$, apply \eqref{wickremove} to the first letter of $O$.
+A scalar contraction with a mark leaves either an ordinary word or
+the case of one mark and one low letter, which we treat first.
+The contact costs $O(\sigma E)$ by \eqref{wickodd}.
+Each correction costs $O(tK_0\sigma r)$ by \eqref{corr} and
+\eqref{N} at scales $r,\sigma$. Indeed at most one normalized
+difference of scale above $r$ remains, and all its endpoints have
+radii at most $r$.
+
+For the current, use Lemma~\ref{high} above $\sigma$ and \eqref{N}
+between $r$ and $\sigma$, at total cost $O(K_0\sigma E)$ by
+\eqref{pairmass}. At scales at most $r$, insert the three current
+letters into the remaining low Wick group. The nonempty groups cost
+\[
+ O\Big(K_0\sigma\sum_{\sigma_j\le r}w_j(E+\sigma_j+ur)\Big)
+ \lesssim K_0\sigma(E+tr)
+\]
+by \eqref{marked} and \eqref{pairmass}. An empty group leaves zero
+for a single mark. For two marks its coefficient including $t$ is
+$O(t+E/r)$ by \eqref{smallscalar}, and the marks alone cost
+$O(N_0\sigma r)$. This proves the estimate in all three cases.
+\end{proof}
+
+We record a consequence of Lemma~\ref{low} for use twice below.
+Let $T_3$ be an alternating cubic of scale $S$ and multiplier $L_T$.
+Let $P$ be a product of two or four normalized letters of scale at
+most $F\le S$, with any subset in Wick form. Let $\alpha$ be elementary
+of scale $E\le S$. Then
+\begin{equation}\label{pairlinear}
+ t|C(P I_{\alpha,\le S}T_3)|
+ \lesssim K_0 L_T S (E+\theta F).
+\end{equation}
+Indeed expand $P I_{\alpha,\le S}$ in Wick form. All terms except
+the principal derivative at length one cost at most
+\[
+ C K_0 L_T S\sum_{\sigma_j\le S}w_j(F+\sigma_j)
+ \lesssim K_0 L_T S(u F+E)
+\]
+by \eqref{J}. In the linear component distinguish the surviving position
+as in the proof of Lemma~\ref{low}. For a letter from $P$, its coefficient
+in the full product before multiplication by $t$ is $O(1)$ by the
+scalar estimate in \eqref{scalar}. Indeed after deleting that position
+we may contract pairs within the remaining letters of $P$, and the
+scalar estimate uses only their $K$-norms. Subtracting the tail above
+$S$ costs $O(u\theta)$ after multiplication by $t$, since it consists
+entirely of alternating terms. Thus \eqref{principal} gives a bound
+$O(K_0 L_T S F(t+u\theta)/u)$.
+
+For a surviving letter from the current, the unrestricted endpoint
+estimate in the proof of \eqref{scalar} gives
+$\sum_i r_i|\nu_i|\lesssim E/u$. Here again the contracted letters
+of $P$ enter only through their $K$-norms. The argument of
+\eqref{smalllinear} therefore bounds the unrestricted contribution
+by $O(K_0 L_T S E)$. Subtracting the tail costs at most
+$C N S^2\sum_{\sigma_j>S}w_j\lesssim K_0 S E$.
+This proves \eqref{pairlinear}, including the case $F>E$.
+
+
+\subsection{An alternating quadratic against two differences}
+
+Let $X,V$ be triangles with scales $\sigma_X=D\le H=\sigma_V$.
+Let $\rho=\rho_{XV}$ be the maximum normalized pairing as in
+Lemma~\ref{layernew}. Thus $\rho\le1$ and
+$u\rho r_V\lesssim L_V D$ by \eqref{eta}. Put
+\[
+ \Delta_{XV}=\rho+d_V+L_V(d_X+\theta).
+\]
+For a triangle $T$ let $T_q$ denote an insertion of degree $q$ in
+\eqref{family} with its prescribed divisor. If $P$ is an ordinary
+word of bounded length at scale $E\le\sigma_T$, we shall use
+\begin{equation}\label{paircrude}
+ |C(P T_2)|+u|C(P T_3)|\lesssim K_0 L_T\sigma_T E .
+\end{equation}
+This follows by expanding $P$ in Wick form, using $C(T_2)=0$ for
+length zero and \eqref{principal}, \eqref{J} for the other lengths.
+
+\begin{lemma}\label{pairquad}
+For normalized differences $\alpha,\beta$ on $X$ of divisor $d_X$,
+\[
+ |C(\mathcal W(\alpha\beta)V_2)|
+ \lesssim K_0 D H\Delta_{XV}.
+\]
+\end{lemma}
+\begin{proof}
+We first estimate the contact. For $\Gamma=G$ or $\gb$ we claim
+\begin{equation}\label{paircontact}
+ \begin{aligned}
+ t|\la \Gamma I_\beta V_2\ra|&\lesssim H(d_V+\theta),\\
+ |\la \Gamma\beta V_2\ra|&\lesssim H(\rho+d_V+\theta).
+ \end{aligned}
+\end{equation}
+For the first line write $I_\beta=\sum_j m_j U_j$.
+The pieces with $\sigma_j\le H$ cost $O(uH)$ by Lemma~\ref{odd}.
+For $\sigma_j>H$, write $V_2$ as a bounded sum of
+$\mathcal W(ac)$ with $a,c$ normalized differences of divisor $d_V$.
+Indeed the difference expansion has two such factors and the full
+Gaussian scalar vanishes by symmetry. Remove $a$ inside the expectation.
+Its scalar contraction with $c$ cancels. The derivative on $\Gamma$
+costs $O(H+t\sigma_j)$ by the table in Lemma~\ref{odd} and
+Lemma~\ref{mom}. The simultaneous principal derivative on $U_j$ has
+coefficient $O(d_V)$, since $\|Ka\|_\infty\le d_V$.
+The oscillation derivative has coefficient $O(a_j(a))$ after
+normalizing the surviving difference. By Lemma~\ref{odd} the cost
+including corrections on $U_j,c$ is
+$O(\sigma_j(d_V+a_j(a)+t))$.
+For the new interaction write $w_l$ for the weights from $I_a$.
+Its total cost is bounded by
+\[
+ C\sum_{j,l}w_jw_l(\sigma_j+\sigma_l+H)\lesssim uH .
+\]
+Summing the derivative estimates by \eqref{pairmass} proves the first
+line of \eqref{paircontact}. For the second, remove $\beta$. The
+principal derivative on $V_2$ leaves a normalized difference times
+$O(\rho)$. The simultaneous derivative on $\Gamma$ and corrections
+on $V_2$ cost $O(tH)$ by Lemma~\ref{odd}. In the remaining derivative
+on $\Gamma$ the constant multiplies $\la V_2\ra=0$, and the other
+terms cost $O(tD)$. The first line handles the interaction.
+
+Now remove $\alpha$ by \eqref{wickremove}. The principal derivative
+on $V_2$ costs at most
+\[
+ C K_0\rho H(D+t r_V)\lesssim K_0 D H(\rho+uL_V)
+\]
+by Lemma~\ref{pairmarks}. The contact is covered by
+\eqref{paircontact}. The correction on $\beta$ costs
+$O(tK_0 L_V H D)$ by \eqref{corr} and \eqref{paircrude}.
+The simultaneous correction on $V_2$ gives a cubic triangle at cost
+$O(uK_0 L_V H D)$ by \eqref{paircrude}. For its oscillation correction
+use \eqref{N} to obtain
+\[
+ C t K_0 H a_V(\alpha)\max(D,r_V)
+ \lesssim u K_0 L_V H D .
+\]
+
+It remains to estimate $tC(\beta I_\alpha V_2)$. Remove $\beta$.
+The contact uses the first line of \eqref{paircontact} with $\alpha$
+in place of $\beta$. For the derivative on $V_2$, the principal part
+leaves a difference times $O(\rho)$. Above $H$ use Lemma~\ref{high}
+for the sum over $j$ from $I_\alpha$. At scales at most $H$ expand
+$U_j$ into elementary words, then into Wick components of lengths
+one and three. Lemma~\ref{pairmarks} bounds the sum by
+\[
+ C K_0\rho H\sum_{\sigma_j\le H}w_j(\sigma_j+t r_V)
+ \lesssim K_0 D H(\rho+uL_V).
+\]
+For the corrections on $V_2$ above $H$ apply \eqref{paircrude}
+to $U_j$ against a word of scale $H$. At scales at most $H$ apply
+\eqref{paircrude} to the simultaneous cubic on $V$ against $U_j$.
+Together these cost $O(uK_0 L_V H D)$ by \eqref{pairmass}.
+The remaining oscillation corrections at scales at most $H$ cost
+at most
+\[
+ C t K_0 H a_V(\beta)
+ \sum_{\sigma_j\le H}w_j\max(r_V,\sigma_j)
+ \lesssim u K_0 L_V H D
+\]
+by \eqref{N} and \eqref{eta}.
+
+For the derivative on $I_\alpha$ the ordinary pieces cost
+$O(u K_0 L_V H D)$ by \eqref{paircrude} and their scale bound.
+The alternating pieces of scale at most $H$ cost at most
+\[
+ C K_0 L_V H\sum_{\substack{j\ {\rm alternating}\\\sigma_j\le H}}
+ w_j\sigma_j\big(d_X+a_j(\beta)+t\big)
+ \lesssim K_0 L_V H D(d_X+\theta).
+\]
+Here $\|K\beta\|_\infty\le d_X$ controls the simultaneous term.
+For $\sigma_j>H$ the simultaneous principal derivative gives an
+alternating quadratic and costs $O(K_0 d_X L_j\sigma_j H)$ before
+the weight. The oscillation principal derivative leaves two marks.
+Write $V_2$ again in terms of $\mathcal W(ac)$ and apply
+Lemma~\ref{pairmarks} to bound its cost by
+\[
+ C K_0\sigma_j a_j(\beta)(H+t r_j).
+\]
+The correction costs $O(t K_0\sigma_j a_j(\beta)\max(r_j,H))$
+by \eqref{N}. Thus \eqref{pairmass} and
+$t r_j a_j(\beta)\lesssim u L_j D$ give the desired bound,
+using $D^2\le DH$.
+
+
+\emph{Two interactions.}
+We are left with the sum of $C(U_j U_h V_2)$ with coefficients
+$t^2m_jm_h$ from $I_\alpha,I_\beta$, up to a common sign.
+When both scales are at most $H$, use \eqref{paircrude} on $V_2$.
+The weighted sum of $\sigma_j+\sigma_h$ is $O(uD)$ by
+\eqref{pairmass}. When $\sigma_j>H\ge\sigma_h$, use
+Lemma~\ref{high} on the sum over $j$ with the outside word $U_hV_2$.
+This costs $O(K_0DH)$ for each $h$, and $\sum_h w_h\lesssim u$.
+The reversed order has the same bound.
+
+Suppose now $\sigma_j,\sigma_h>H$. Both insertions are alternating.
+Write $V_2$ as a sum of $\mathcal W(ac)$ as above and remove $a$.
+For each pair the contact costs $O(H(\sigma_j+\sigma_h))$ by
+Lemma~\ref{odd}. The correction on $c$ costs at most
+$C u K_0 L_j L_h\sigma_j\sigma_h$ by \eqref{corr} and
+\eqref{paircrude} applied at the larger of the two scales.
+These estimates sum to $O(u K_0 D H)$.
+
+Consider the derivative on $U_j$. The derivative on $U_h$ is treated
+by interchanging the indices in the following argument.
+For $\sigma_h>\sigma_j$ sum first over $h$, with $j$ fixed.
+Lemma~\ref{high} at threshold $\sigma_j$ applies to the outside
+letters $c$ and the differentiated $U_j$. The cost is
+\[
+ O\big(K_0 D\sigma_j(d_V+a_j(a)+t)\big)
+\]
+before multiplication by $w_j$. This sums to
+$O(K_0 D^2(d_V+\theta))$ by \eqref{pairmass}.
+
+For $\sigma_j\ge\sigma_h$ the simultaneous principal derivative
+costs $O(K_0 d_V L_j\sigma_j\sigma_h)$ by \eqref{paircrude}.
+The correction costs
+$O(tK_0\sigma_j a_j(a)\max(r_j,\sigma_h))$ by \eqref{N}.
+Both estimates suffice by \eqref{pairmass} and
+$u r_j a_j(a)\lesssim L_j H$.
+For the oscillation principal derivative put $cU_h$ in Wick form.
+Each nonempty component costs at most
+\[
+ C K_0\sigma_j a_j(a)(\sigma_h+u r_j)
+\]
+by \eqref{marked} if $\sigma_h<r_j$ and by \eqref{N} otherwise.
+The term with $\sigma_h$ sums to $O(K_0 uL_n D^2)$.
+For the other term use $u r_j a_j(a)\lesssim L_j H$ and
+$\sum_h w_h\lesssim u$.
+
+The scalar component requires a signed sum. Its coefficient is
+$\mu_0(cU_h)=\mu_0(c\mathcal L U_h)=O(d_V)$ because $\mathcal L U_h$
+is a bounded combination of raw letters and $\|Kc\|_\infty\le d_V$.
+For fixed $h$ this coefficient and the sign from the product rule
+are independent of $j$. The simultaneous principal derivative on
+$U_j$ has zero centered expectation, so we may restore it and sum
+the full principal derivative on $\sigma_j\ge\sigma_h$.
+The mixed formula \eqref{mixedformula} and its symmetric version,
+followed by subtraction of $\sigma_j<\sigma_h$ as in the proof of
+Lemma~\ref{high}, give
+\[
+ t\left|\sum_{\sigma_j\ge\sigma_h}m_j C(\partial_a^0 U_j)\right|
+ \lesssim K_0\Big(DH+\sum_{\sigma_j<\sigma_h} w_j\sigma_j^2\Big)
+ \lesssim K_0 D(H+\sigma_h).
+\]
+Multiplication by $O(d_V)w_h$ and summation over $h$ give
+$O(K_0 d_V D H)$.
+
+Finally the removal of $a$ generates a third current $I_a$.
+Take $\sigma_j\ge\sigma_h>H$, using the other order for the remaining
+pairs. For its scales above $\sigma_j$ Lemma~\ref{high} with the
+seven outside letters of $c U_j U_h$ costs $O(K_0 H\sigma_j)$.
+Below and at $\sigma_j$ use \eqref{pairlinear} with
+$P=c U_h$, $T_3=U_j$, $S=\sigma_j$, $E=H$ and $F=\sigma_h$.
+The cost is at most
+\[
+ C K_0 L_j\sigma_j(H+\theta\sigma_h).
+\]
+Both estimates already include the factor $t$ from $I_a$.
+Their sum with weights $w_j w_h$ is
+$O(K_0(u D H+\theta D^2))$ by \eqref{pairmass}.
+This completes the proof.
+\end{proof}
+
+
+\subsection{The remainder for two alternating cubics}
+
+\begin{lemma}\label{pairsharp}
+Let $B',A'$ be alternating cubic insertions of types $B,A$,
+respectively. Denote their triangles in order of increasing scale by
+$X,V$, with $\sigma_X=D\le H=\sigma_V$, choosing either order in
+case of equality. Write $\mathcal L B'=z_\beta$ and
+$\mathcal L A'=-y_\alpha$. Then
+\[
+ \left| C(B'A')-C(\partial_{K\beta}^y A')
+                 +C(\partial_{K\alpha}^z B')\right|
+ \lesssim K_0 D H\big(\rho_{XV}+d_V+L_V(d_X+\theta)\big).
+\]
+\end{lemma}
+\begin{proof}
+We first take $B'=X_3$ and $A'=V_3$.
+As in Lemma~\ref{sharpfield}, $\mathcal L X_3$ is a bounded
+combination of raw letters on $X$. This also follows by contracting
+the two normalized differences and the raw letter in each term of
+the difference expansion. A contraction with the raw letter gains
+$d_X$, which cancels the divisor of the remaining difference.
+Thus the error after extracting $C(\partial_{K\beta}^y A')$ from
+$C((\mathcal L B')A')$ costs $O(K_0 L_V H r_X)$ by \eqref{J}.
+The reverse derivative in \eqref{sym} uses a bounded combination
+of raw letters on $V$. By the maximum principle their potentials
+have oscillation at most $d_X^2$ on $X$. The first bound of
+\eqref{principal} gives $O(N_0 r_X^2)$.
+
+Expand $\mathcal W(X_3)$ into a bounded sum of
+$\mathcal W(xef)$, where $x$ is raw and $e,f$ are normalized
+differences of divisor $d_X$. Remove $x$ first.
+The contact costs $O(r_X H)$ by Lemma~\ref{odd}. The simultaneous
+principal derivative on $V_3$ leaves an alternating quadratic
+against $\mathcal W(ef)$, precisely the estimate of
+Lemma~\ref{pairquad}. For the oscillation principal part use
+\eqref{N} or \eqref{marked} to obtain
+\[
+ C K_0 H a_V(x)(D+u r_V)
+ \lesssim K_0 H(d_V D+L_V r_X).
+\]
+Here $a_V(x)\le d_V$ and $u r_V a_V(x)\lesssim L_V r_X$.
+The oscillation correction has the same bound by \eqref{N} with
+lower scale $\max(D,r_V)$ and the extra factor $t$.
+The corrections on $e,f$ each cost $O(u K_0 L_V H D)$ by
+\eqref{corr} and \eqref{paircrude}.
+
+For the current generated by $x$, Lemma~\ref{high} above $H$
+gives $O(K_0 r_X H)$. At scales at most $H$ use
+\eqref{pairlinear} with $P=\mathcal W(ef)$, $T_3=V_3$, $S=H$,
+$F=D$ and $E=r_X$. The cost is $O(K_0 L_V H(r_X+\theta D))$.
+Since $r_X=d_X D$, these estimates prove the claim.
+If $A'$ is on $X$, the identity
+$C(B'(-y_\alpha))=C(y_\alpha B')$ gives the second term of
+\eqref{sym} with its stated sign, and the same estimates apply
+with the species exchanged.
+\end{proof}
+
+\subsection{Summation of the response errors}
+
+\begin{proposition}\label{quadraticrem}
+If $\kappa(c)\ge n-1$ and $nt\le c_0$, then
+\[
+ V|\mathcal R^{\rm err}|\lesssim K_0\sqrt{nt}\,S .
+\]
+\end{proposition}
+
+\begin{proof}
+We use the nonnegative matrix $V$ throughout, in particular
+$V\sqrt{fg}\le\sqrt{(Vf)(Vg)}$ entrywise for nonnegative vectors $f,g$.
+Apply the decompositions in Lemma~\ref{layernew} to both currents in \eqref{exact}. Subtract \eqref{sym} for each pair of cubic terms, with their original signed coefficients. As in Proposition~\ref{twocurrents}, these subtractions sum to $2C(\partial_q^y A_p)$.
+
+For pairs of alternating terms, apply Lemma~\ref{pairsharp} with the lower scale first. The term with $\rho$ sums by \eqref{parsecharge}. The terms with a divisor use the last two bounds of \eqref{layerbds}, one on each side, since the divisor and the multiplier always belong to different sides. The term with $\theta$ needs only the first moments. Including $t^2$, the contribution at $\xi$ is at most
+\[
+ C t K_0\left( U_\xi^d+L_n\sqrt{U_\xi^*U_\xi^R}
+                    +\theta U_\xi^*\right).
+\]
+By Lemmas~\ref{propagate} and \ref{propnew}, applying $V$ gives at most
+\[
+ C t K_0\left(n+\sqrt n L_n^2+\theta n L_n\right) S
+ \lesssim nt K_0 S,
+\]
+where $\theta=uL_n^2+1/n$ and $u\le n^{-1/2}$.
+
+If the smaller term is ordinary and the larger is alternating, use the estimate from the proof of Proposition~\ref{twocurrents} and $\chi\le\sqrt5$. The sum is at most $C t K_0 u L_n\sqrt{S_\xi U_\xi^*}$ since $D_*\le\sqrt{S_\xi}$. If the larger is ordinary, both scales are at most $D_*$, and the first line of \eqref{layerbds} bounds the sum by $C t^2 K_0 L_n^3 S_\xi$. After applying $V$, these two bounds give
+\[
+ C nt K_0\left(u L_n^{3/2}+ t L_n^3\right)S
+ \lesssim nt K_0 S
+\]
+by \eqref{vs} and Lemma~\ref{propagate}.
+
+For the subtracted terms Lemmas~\ref{mixed} and \ref{propagate} give $O(K_0(nt+\sqrt{nt})S)$ after application of $V$. The local quadratic and quartic terms of Section~8 cost $O(t K_0 S)$ before applying $V$, hence $O(nt K_0 S)$ afterwards.
+
+Finally, by \eqref{field} and Lemma~\ref{sharpfield}, the field error is bounded by
+\[
+ C t |h_\xi|\left(|h_\xi|+L_n\sqrt{S_\xi}+
+        \sqrt{U_\xi^*}+L_n\sqrt{U_\xi^R}/u\right).
+\]
+Use $V\sqr h=W\le2S$ and Cauchy--Schwarz. The result is at most
+\[
+ C\left(t+tL_n\sqrt n+t\sqrt{n L_n}+u L_n^{3/2}\right)S
+ \lesssim\sqrt{nt}\,S .
+\]
+Together the bounds prove the proposition.
 \end{proof}
 
 \section{Sharpness of the square-root error}\label{sharp}
@@ -1254,7 +1848,7 @@ Choose $c_1$ small enough. At least one absolute logarithm is then at least $k\s
 \end{proof}
 
 \section*{Acknowledgment}
-I asked for a search across fields for open problems with substantial prior work, for an early comparison with the strongest available results and for independent review of the proofs. Astra, an AI assistant from OpenAI, selected this question, developed the argument, ran exact finite-graph checks and wrote the manuscript. Two further instances of Astra independently checked the proof and contributed to the decomposition of the currents, the estimates for insertions and the comparison of transitions. One of them found the five-vertex example.
+I asked for a search across fields for open problems with substantial prior work, for an early comparison with the strongest available results and for independent review of the proofs. Astra, an AI assistant from OpenAI, selected this question, developed the argument, ran exact finite-graph checks and wrote the manuscript. Two further instances of Astra independently checked the proof and contributed to the decomposition of the currents, the estimates for insertions and the comparison of transitions. One of them found the five-vertex example. In this revision the other developed the estimate for two alternating cubic terms in Section~\ref{quadratic}.
 
 \begin{thebibliography}{99}
 \raggedright

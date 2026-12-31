@@ -1,21 +1,21 @@
 cff-version: 1.2.0
 message: "Please cite the preprint using the preferred citation."
-title: "A near-quadratic minimum-cut bound for negative correlation in random spanning forests"
+title: "A quadratic minimum-cut bound for negative correlation in random spanning forests"
 authors:
   - family-names: Nie
     given-names: Zirun
     affiliation: "Qiuzhen College, Tsinghua University"
-version: "1.0"
+version: "2.0"
 date-released: "2026-12-31"
 repository-code: "https://github.com/GhoulRabbit/minimum-cut-forest-correlation"
 url: "https://ghoulrabbit.github.io/minimum-cut-forest-correlation/"
 preferred-citation:
   type: report
-  title: "A near-quadratic minimum-cut bound for negative correlation in random spanning forests"
+  title: "A quadratic minimum-cut bound for negative correlation in random spanning forests"
   authors:
     - family-names: Nie
       given-names: Zirun
   year: 2026
   month: 12
-  version: "1.0"
-  url: "https://github.com/GhoulRabbit/minimum-cut-forest-correlation/tree/v1.0"
+  version: "2.0"
+  url: "https://github.com/GhoulRabbit/minimum-cut-forest-correlation/tree/v2.0"
