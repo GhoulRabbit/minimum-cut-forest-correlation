@@ -1,0 +1,3 @@
+OK, 32 index/mark pairs, including grounded marks, Wick contraction charges and both mixed-current derivatives per singleton.
+{'vertices': 4, 'wick_identities': 384, 'removals': 768, 'scalar_linear_decompositions': 128, 'surviving_external_letters_at_length_4': 24}
+{'vertices': 5, 'wick_identities': 2048, 'removals': 4096, 'scalar_linear_decompositions': 512, 'surviving_external_letters_at_length_4': 104}

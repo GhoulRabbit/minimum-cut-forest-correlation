@@ -1,0 +1,1312 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Times New Roman}
+\setmathfont{XITSMath-Regular.otf}
+\setmathfont[version=bold]{XITSMath-Bold.otf}
+\usepackage{enumitem,titlesec}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={A near-quadratic minimum-cut bound for negative correlation in random spanning forests},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6bp}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\titleformat{\section}{\bfseries\fontsize{15bp}{19bp}\selectfont}{\thesection.}{.5em}{}
+\titleformat{\subsection}{\bfseries\fontsize{13bp}{19bp}\selectfont}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+\newtheoremstyle{main}{5pt}{5pt}{\itshape}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\oei}{\mathbf e}
+\newcommand{\dd}{\bar D}
+\newcommand{\gb}{\bar G}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sqr}[1]{#1^{[2]}}
+\newcommand{\osc}{\operatorname{osc}}
+\numberwithin{equation}{section}
+\begin{document}
+\begin{center}
+{\bfseries\fontsize{18bp}{22bp}\selectfont A near-quadratic minimum-cut bound for negative correlation in random spanning forests\par}
+\vspace{4pt}
+{\bfseries\fontsize{14bp}{18bp}\selectfont Zirun Nie}\\
+Qiuzhen College, Tsinghua University\\[5pt]
+Version 1.0, 31 December 2026
+\end{center}
+
+\textbf{Abstract.}
+We prove the weighted forest negative correlation conjecture of Grimmett and Winkler and of Kahn and Neiman whenever every nontrivial cut on $n$ vertices has weight at least $Cn^2\log(2n)$. The bound is uniform in all ratios of the edge weights. The previous large-fugacity theorem for general graphs fixes these ratios before increasing the fugacity. We approximate the normalized negative covariance by a polynomial of degree at most $n-2$ with nonnegative coefficients. In terms of the effective resistance diameter $t$ the relative error is $O(n\sqrt t)$ for $t\le c/n^2$, and a pair of subdivided chains attains this order jointly in $n$ and $t$. For a minimum cut of weight $\kappa$ the error is $O(n\sqrt{\log(2n)/\kappa})$ in the range above. The same chains give a lower bound of order $n/\sqrt\kappa$. The proof combines electrical path decompositions, Gaussian contractions in a forest integral and estimates on the overlap of one-step and two-step transitions.
+
+\section{Weighted spanning forests and the cut bound}
+
+Let $G=(V_G,E)$ be a finite loopless multigraph on $n\ge2$ vertices with weights $w_g\ge0$. Write $\mathcal F$ for the acyclic edge sets, including the empty set. We sample an unrooted spanning forest $F$ by
+\[
+ \mathbb P_w(F=F_0)=\frac{\prod_{g\in F_0}w_g}{Z(w)},\qquad
+ Z(w)=\sum_{F_0\in\mathcal F}\prod_{g\in F_0}w_g.
+\]
+Isolated vertices count as components. Put $X_g=\one_{\{g\in F\}}$. The weighted negative correlation conjecture asks for $\Cov_w(X_e,X_f)\le0$ for all distinct edges and all weights. Grimmett and Winkler \cite[Conjecture~1.1 and (1.7)]{gw} asked the uniform and weighted questions. The weighted version is the Rayleigh assertion of Kahn and Neiman \cite[Conjecture~10]{kn}. In their survey for the 2022 International Congress of Mathematicians, Bauerschmidt and Helmuth \cite[p.~4003, (5.5)]{bh} singled out this pairwise inequality for the arboreal gas.
+
+\begin{theorem}\label{main}
+There is an absolute $C$ such that if
+\[
+ \kappa(w)=\min_{\varnothing\ne S\subsetneq V_G}
+          \sum_{g\in\partial S} w_g\ \ge Cn^2\log(2n),
+\]
+then $\Cov_w(X_e,X_f)\le0$ for every $e\ne f$. The covariance is strictly negative exactly when $e,f$ lie on a common cycle of the positive support. Two parallel edges count as a cycle.
+\end{theorem}
+
+Here $\partial S$ consists of the edges with exactly one endpoint in $S$. In particular the theorem applies when a single spanning tree has all weights at least $Cn^2\log(2n)$, with arbitrary nonnegative weights on the remaining edges.
+
+For unit base weights, Huang \cite[Theorem~2.1]{huang} obtained a large-fugacity result for incident edges. Çiçeksiz and Ravichandran \cite[Theorems~1.4--1.5 and Corollary~1.7]{cr} studied the first two coefficients of the Rayleigh difference, including the case of zero transfer current. Their Example~4.13 shows that arbitrarily many leading coefficients can vanish.
+
+Purbhoo \cite[Theorem~1.2]{purbhoo} gave a proof of the incident-edge case by stable polynomials. A preprint directed by Kortchemski \cite{kapprox} bounds the joint inclusion probability in general weighted forests by $1.018781$ times the product of the marginal probabilities. Eriksson \cite[Theorem~1]{eriksson} gives the improved factor $1.0149413952$.
+
+For large fugacity, a second preprint directed by Kortchemski \cite[Theorems~1.1--1.2]{k} proved that for each fixed graph and fixed positive $c$ the inequality holds at weights $w=\lambda c$ for all sufficiently large $\lambda$. The recursion there \cite[Corollary~5.3]{k} gives the first nonzero coefficient, with its order bounded by the distance between the two marked edges. The explicit sufficient threshold in \cite[Corollary~5.4]{k} contains the reciprocal of that coefficient of the Rayleigh difference. It can become arbitrarily large near a cancellation of the transfer current, even if every cut weight stays bounded away from zero. Theorem~1.3 of \cite{k} explains the role of uniformity in the graph size. A common fugacity bound independent of $n$, even for a restricted family of cubic graphs with unit base weights, would imply the full conjecture.
+
+Theorem~\ref{main} gives a threshold depending only on the graph size and the minimum cut. In the notation $w=\lambda c$, it suffices that $\lambda\kappa(c)\ge Cn^2\log(2n)$. The base weights can change with $\lambda$. The conjecture at arbitrary activities remains open.
+
+\subsection{A uniform approximation by nonnegative terms}
+
+For a connected positive support let $\rr_c(i,j)$ denote effective resistance for conductances $c$, and write $\Delta(c)=\max_{i,j}\rr_c(i,j)$. We first consider simple graphs and assume $\Delta(c)\le1$. Write $w=c/t$. Fix distinct positive edges $e=ab$ and $f=vo$. Ground the Laplacian $L$ of $c$ at $a$ and write $K=L^{-1}$ on the nonroot vertices. Extend $K$ by a zero row and column at $a$, and set $\oei_a=0$. Use the index set
+\[
+ \mathcal I=\{\oei_i:i\ne a\}
+ \ \cup\ \{\oei_i+\oei_j:i,j\ne a,\ i\ne j\}.
+\]
+We write $u_i=u_{\oei_i}$ for vectors indexed by $\mathcal I$ and put $u_a=0$. For any charge $\xi$ let $h_\xi=(K\xi)_v-(K\xi)_o$. For $g=ij$ put $\nabla_g p=p_i-p_j$. Define the nonnegative matrix $T$ by
+\begin{equation}\label{T}
+ (Tu)_\xi=\frac12\sum_{g=ij} c_g(\nabla_g K\xi)^2
+             (u_i+u_j+u_{\oei_i+\oei_j}),\qquad \xi\in\mathcal I .
+\end{equation}
+Each row sum is at most $6$, since $\sum_g c_g(\nabla_g K\xi)^2=\xi^T K\xi\le4$. For $6t<1$ put
+\begin{equation}\label{W}
+ V=(I-tT)^{-1},\qquad W=V\sqr h,\qquad
+ P_b(t)=\sum_{m=0}^{n-2}t^m(T^m\sqr h)_b,
+\end{equation}
+where $[2]$ denotes entrywise squaring. At fixed $c$, the polynomial $P_b$ has nonnegative coefficients.
+
+\begin{theorem}\label{approx}
+There are absolute constants $c_0,C_0>0$ such that
+\begin{equation}\label{target}
+ \left|-\frac{\Cov_{c/t}(X_e,X_f)}{c_e c_f}- W_b\right|
+ \le C_0 \eta W_b
+\end{equation}
+under either of the following sets of hypotheses.
+\[
+ \begin{array}{c|c|c}
+ \text{normalization}&\text{range of }t&\eta\\ \hline
+ \Delta(c)\le1 &0<t\le c_0/n^2 & n\sqrt t\\
+ \kappa(c)\ge n-1 & 0<t\le c_0/(n\log(2n))&\sqrt{nt\log(2n)}
+ \end{array}
+\]
+The same conclusion holds with $P_b(t)$ in place of $W_b$, after changing the absolute constants. In fact $0\le W_b-P_b(t)\le C_0 nt W_b$.
+\end{theorem}
+
+\begin{theorem}\label{optimal}
+There are absolute constants $c_1,c_2>0$ with the following property. For every $k\ge1$, $n=3k+2$ and $0<t\le c_1 n^{-2}$, there is a weighted simple graph on $n$ vertices with $1/12\le\Delta(c)\le1$, $2\le\kappa(c)\le12$ and two edges with $W_b>0$ such that
+\[
+ \left|-\frac{\Cov_{c/t}(X_e,X_f)}{c_e c_f W_b}-1\right|
+ \ge c_2 n\sqrt t .
+\]
+The bound holds also with $P_b(t)$ in place of $W_b$.
+\end{theorem}
+
+The relative error is unchanged by rescaling $(c,t)$ to $(s c, s t)$ for any $s>0$. Indeed $K,T$ scale by $s^{-1}$ and both approximations scale by $s^{-2}$, just as the normalized covariance does.
+
+The first row of Theorem~\ref{approx} is therefore sharp for the approximation \eqref{W}. In terms of $\kappa=\kappa(w)$ the second row gives relative error $O(n\sqrt{\log(2n)/\kappa})$ by taking $t=(n-1)/\kappa$ and $c=tw$. The lower bound in Theorem~\ref{optimal} has order $n/\sqrt\kappa$ on the examples, leaving a factor $\sqrt{\log(2n)}$. The lower bound concerns the approximation error. Both graph families used to prove it have strictly negative covariance.
+
+The constant coefficient is $h_b^2$, the squared voltage drop across $f$ for one unit of current from $b$ to $a$. If this vanishes, the next term tests a family of voltages. For fixed $c$ the first nonzero term suffices as $t\downarrow0$. When $h_b$ is of order $\sqrt t$, both terms can be of order $t$. A relative estimate must continue to work through this change of scale and through successive changes of the same kind. Section~\ref{sharp} gives a graph where the relative error in \eqref{target} is $\frac15\sqrt t+O(t)$.
+
+Our proof uses the response of the forest integral to a change in $c_f$. Two integrations by parts give a linear equation with the positive matrix $T$ and a remainder. The main difficulty is to bound this remainder by the local size of the solution, even at vertices with tiny voltage. We normalize differences by electrical resistance, then shorten flow paths in decreasing order of that local size. The correction at each shortening is alternating in three vertices. Its first derivative still contains a difference. The minimum cut controls a second moment of edge resistances. To exploit that bound we keep the unpaired part of a word in Gaussian Wick form in every degree. A large term with only one letter left can then be summed over an entire current before any absolute values are taken. After these contractions the error involves a direct transition and a two-step transition sharing their endpoint. We bound their overlap by the expected increase of a bounded function along a walk.
+
+\subsection{Deduction of the minimum-cut theorem}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Theorem~\ref{approx}]
+Collapse each parallel class to its total weight. Conditional on using that class, the representative is chosen proportionally to its weight, independently across used classes. Covariances from different classes thus acquire the two corresponding probability factors. Two distinct positive edges in one class are mutually exclusive, and a zero-weight edge is absent almost surely.
+
+To bound $\Delta(w)$, send a unit current between two vertices. Order the voltages $p_1\ge\cdots\ge p_n$ with the source first and the sink last, as permitted by the maximum principle. Each prefix cut carries net current $1$, and every crossing edge has voltage drop at least $p_i-p_{i+1}$ for the prefix of length $i$. Hence
+\[
+  1\ge\kappa(w)(p_i-p_{i+1}),\qquad \Delta(w)\le(n-1)/\kappa(w).
+\]
+Take $t=(n-1)/\kappa(w)$ and $c=tw$, so $\kappa(c)=n-1$ and $\Delta(c)\le1$. Choose $C$ large enough that \eqref{target} holds with error factor at most $1/2$.
+
+If a cycle of positive edges contains $e,f$, follow it from $b$ towards $a$ avoiding $e$. At any step $x\to y$ with $y\ne a$, the potential $K\oei_x$ drops strictly. Indeed $y$ has a positive path to $a$ avoiding $x$, so the maximum principle excludes equality with the value at $x$. Consequently $T_{x,y}>0$. At least one nonroot endpoint of $f$ has nonzero $h_i$, since $h_v-h_o=\rr_c(v,o)>0$. The walk expansion of $W$ now gives $W_b>0$. In the absence of a common cycle the two edges belong to different blocks of the support graph. Acyclicity is tested separately within the blocks, hence the restrictions of the forest to those blocks are independent.
+\end{proof}
+
+\section{An exact equation for the response}
+
+We use the Grassmann representation of unrooted forests \cite{css}, with one vertex fixed at zero. All operations below take place in a finite exterior algebra. For each $i\ne a$ use two anticommuting generators $z_i,y_i$. Set $z_a=y_a=0$, $n_i=z_i y_i$, and
+\[
+ E_{ij}=(z_i-z_j)(y_i-y_j)-t n_i n_j,\qquad S=\sum_g c_g E_g .
+\]
+Define $\la P\ra$ by extracting the coefficient of $\prod_{i\ne a}n_i$ in
+$P\prod_{i\ne a}(1+t n_i)e^S$ and dividing by the same coefficient with $P=1$. Put
+\[
+ C(P)=\la P E_f\ra-\la P\ra\la E_f\ra,\qquad
+ z_\xi=\sum_i\xi_i z_i,\qquad y_\xi=\sum_i\xi_i y_i,\qquad
+ H_\xi=-C(z_\xi y_\xi).
+\]
+
+\begin{lemma}\label{grass}
+The normalizing coefficient equals
+\[
+ \mathcal Z=\sum_{F\in\mathcal F} t^{k(F)-1}\prod_{g\in F}c_g
+           =t^{n-1}Z(c/t),
+\]
+where $k(F)$ is the number of components. In particular,
+$H_b=-\Cov_{c/t}(X_e,X_f)/(c_e c_f)$.
+\end{lemma}
+\begin{proof}
+Expansion gives $E_{ij}^2=0$ and $E_{ij}E_{jk}=E_{ij}E_{ik}$. Thus $e^S=\prod_g(1+c_g E_g)$, and a cycle contributes zero by repeatedly shortening it. For a nonroot leaf $i$, extracting $n_i$ from $(1+t n_i)E_{ij}$ gives $1$. In the component of $a$ peel leaves towards $a$. Each other component, after peeling to its last vertex, contributes $t$. This proves the formula. Two different derivatives of $\log\mathcal Z$ in $c_e,c_f$ give both $C(E_e)=C(n_b)$ and the covariance divided by $c_e c_f$.
+\end{proof}
+
+The substitution $z_i\mapsto y_i,\ y_i\mapsto-z_i$ preserves the density, the top monomial and $E_f$. In particular $C(z_i y_j)=C(z_j y_i)$, with the analogous symmetry for expectations. An unequal number of $z$ and $y$ letters gives zero in either functional.
+
+\subsection{Derivatives of the marked edge}
+
+Use left derivatives with the graded product rule. For $p=K\xi$ set
+\[
+ D_p=\sum_i p_i(1-t n_i)\partial_{z_i},\qquad
+ \dd_p=\sum_i p_i(1-t n_i)\partial_{y_i}.
+\]
+For $g=ij$ oriented arbitrarily, put
+\[
+ \begin{aligned}
+ A_g&=n_i y_j-n_j y_i, & B_g&=n_j z_i-n_i z_j,\\
+ A_p&=\sum_g c_g\nabla_g p\, A_g, &
+ B_p&=\sum_g c_g\nabla_g p\, B_g.
+ \end{aligned}
+\]
+Let $G=(1-t n_o)y_v-(1-t n_v)y_o$, and let $\gb$ replace the free $y$ letters of $G$ by $z$ letters. Direct differentiation and $Lp=\xi$ give
+\begin{equation}\label{dif}
+ \begin{aligned}
+ D_p S &= y_\xi+t A_p,& \dd_p S&=-z_\xi+t B_p,\\
+ D_p E_f&=h_\xi G,& \dd_p E_f&=-h_\xi\gb.
+ \end{aligned}
+\end{equation}
+For $D=D_p$ or $\dd_p$, integration by parts gives
+\begin{equation}\label{ibp}
+ \la DP+(DS)P\ra=0,\qquad
+ C(DP+(DS)P)=-\la(DE_f)P\ra .
+\end{equation}
+Indeed $(1-t n_i)(1+t n_i)=1$ cancels the factor at the differentiated vertex, and a total derivative has zero top coefficient. Apply the first identity also to $E_f P$ to obtain the second.
+
+\begin{proposition}\label{response}
+For $\xi\in\mathcal I$ and $p=K\xi$ one has
+\begin{equation}\label{exact}
+ \begin{aligned}
+ H_\xi={}& h_\xi \la z_\xi G\ra+t(TH)_\xi
+          +2t C\Big(\sum_i p_i\xi_i n_i\Big)\\
+ &+t^2\sum_{g=ij} c_g(\nabla_g p)^2 C(n_i n_j)
+   +t^2 C(B_p A_p)-t h_\xi\la\gb A_p\ra .
+ \end{aligned}
+\end{equation}
+Moreover,
+\begin{equation}\label{field}
+ \la z_\xi G\ra=\la\dd_p G\ra+t\la B_p G\ra .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply \eqref{ibp} first with $D_p$ on $z_\xi$, then with $\dd_p$ on $A_p$. The result is
+\[
+ H_\xi=h_\xi\la z_\xi G\ra+
+ t C\Big(\sum_i p_i\xi_i n_i+\dd_p A_p\Big)
+ +t^2 C(B_p A_p)-t h_\xi\la\gb A_p\ra .
+\]
+By symmetry of $C(z_i y_j)$ we have, inside $C$,
+\[
+ \dd_p A_g=p_j n_i-p_i n_j
+ -\tfrac12(\nabla_g p)(z_i y_j+z_j y_i)
+ +t(\nabla_g p)n_i n_j.
+\]
+On summing, use
+\[
+ \sum_{g=ij} c_g\nabla_g p\,(p_j n_i-p_i n_j)
+ =\sum_i p_i\xi_i n_i-\sum_{g=ij}c_g(\nabla_g p)^2(n_i+n_j).
+\]
+Combining the two quadratic terms under $C$ gives exactly \eqref{T}, since
+$z_{\oei_i+\oei_j}y_{\oei_i+\oei_j}=n_i+n_j+z_i y_j+z_j y_i$.
+The first identity of \eqref{ibp} on $G$ gives \eqref{field}.
+\end{proof}
+
+Equation \eqref{exact} isolates the positive propagation term. The factors $c_g\nabla_g p$ in the cubic polynomials can be large for normalized differences of charges. We next control both their total effect and their size relative to $W$.
+
+\section{Resistance and local size}
+
+Throughout the proof of Theorem~\ref{approx} we suppose $\Delta(c)\le1$ and use either range of $t$ given there, with $c_0$ sufficiently small. The cut hypothesis in the second row implies the diameter bound by the voltage argument of Section~1. The notation $A\lesssim B$ means $A\le C B$ for an absolute constant $C$, uniform in the conductances and in the auxiliary parameters unless stated otherwise.
+
+A normalized letter is $z_\alpha$ or $y_\alpha$ for
+\[
+ \alpha=(\oei_i-\oei_j)/d,\qquad i\ne j,\qquad
+ \sqrt{\rr_c(i,j)}\le d\le1 .
+\]
+An ordinary generator at $i$ is included by taking $j=a,d=1$. We refer to such generators as raw letters. Since $\alpha^T K\alpha\le1$, Cauchy--Schwarz gives for $p=K\alpha$
+\begin{equation}\label{energy}
+ |p_i|\le1,\quad
+ |p_i-p_j|\le\sqrt{\rr_c(i,j)},\quad
+ \sum_g c_g(\nabla_g p)^2\le1 .
+\end{equation}
+
+\begin{lemma}\label{mom}
+For every product $P$ of letters whose charges satisfy $\alpha^T K\alpha\le1$, $|\la P\ra|\le2$.
+\end{lemma}
+\begin{proof}
+First use the Gaussian density $\exp(\sum_{i,j}z_i L_{ij}y_j)$ with normalizer $\det L$. A balanced moment is, up to sign, a determinant of pairings $\alpha^T K\beta$. This follows by adding rank-one matrices to $L$ and extracting the multilinear coefficient in the determinant. The determinant is at most one in absolute value by Cauchy--Schwarz on exterior powers, since every charge has $K$-norm at most one.
+
+Expand the remaining factors
+\[
+  \prod_{i\ne a}(1+t n_i)\prod_{g=ij}(1-t c_g n_i n_j).
+\]
+In $n_i n_j$ replace $z_j,y_j$ by $z_j-z_i,y_j-y_i$. Normalizing each difference costs the square root of $\rr_c(i,j)$. Thus each edge contributes at most $1+t c_g R_g$ to an absolute majorant, with $R_g=\rr_c(i,j)$. Since $\sum_g c_g R_g=\operatorname{tr}(KL)=n-1$ and $\mathcal Z\ge\det L$ by the tree term,
+\[
+ |\la P\ra|\le (1+t)^{n-1}\prod_g(1+tc_gR_g)
+               \le\exp(2nt)\le2 .
+\]
+\end{proof}
+
+\subsection{A resistance moment from two-component forests}
+
+The cancellations in the proof will be measured by
+\[
+ \chi=\Big(1+\sum_g c_g R_g^2\Big)^{1/2}.
+\]
+The diameter bound gives $\chi\le\sqrt n$. A large minimum cut gives a stronger estimate.
+
+\begin{lemma}\label{resmoment}
+Let $Z_j$ be the total $c$-weight of forests with $j$ components and set $v_i=K_{ii}$. Then
+\begin{equation}\label{twocomp}
+ \frac14\sum_{g=ij}c_g\big(R_g^2+3(v_i-v_j)^2\big)
+ =\frac{Z_2}{Z_1}\le\frac{n-1}{\kappa(c)} .
+\end{equation}
+In particular $\chi\le\sqrt5$ if $\kappa(c)\ge n-1$.
+\end{lemma}
+\begin{proof}
+Take the coefficient of $t$ in $\mathcal Z/\det L$ in Lemma~\ref{grass}. The same Gaussian calculation as in Lemma~\ref{mom} gives
+\[
+ \frac{Z_2}{Z_1}
+ =\sum_i v_i-\sum_{g=ij}c_g(v_i v_j-K_{ij}^2).
+\]
+Use $\sum_j c_{ij}(v_i-K_{ij})=1$ at every nonroot $i$, multiply by $v_i$ and combine the two orientations of each edge. Substituting $R_g=v_i+v_j-2K_{ij}$ gives the identity. For the inequality, delete a marked edge from a tree. Summing the possible deleted edges over a two-component forest multiplies its weight by the weight of the cut between the components. The total is $(n-1)Z_1$, proving the result.
+\end{proof}
+
+Write
+\begin{equation}\label{small}
+ u=\sqrt t,\qquad b_*=\sqrt n\,u\chi .
+\end{equation}
+In either row of Theorem~\ref{approx}, $b_*$ can be made arbitrarily small by decreasing $c_0$. In particular we use $\sqrt n\,u\le b_*$ and $nt\chi\le b_*^2$.
+
+\subsection{Positive comparison scales}
+
+For $0<\epsilon\le1$ let
+\[
+ W^\epsilon=V(\sqr h+\epsilon\one),\qquad
+ r_i^2=W^\epsilon_i\ (i\ne a),\qquad r_a=0,\qquad
+ S_\xi=\sum_{i\in\supp\xi} r_i^2 .
+\]
+The small positive perturbation makes every nonroot scale strictly positive. Since $W^\epsilon=\sqr h+\epsilon\one+tT W^\epsilon$, adding two columns of $K$ and using $(x+y)^2\le2(x^2+y^2)$ yields
+\begin{equation}\label{sum}
+ W^\epsilon_\xi\le2 S_\xi .
+\end{equation}
+For a normalized letter $\alpha=(\oei_i-\oei_j)/d$ put $\rho_\alpha=\max(r_i,r_j)/d$. Its scale always refers to its chosen presentation. Put $r_g=\max(r_i,r_j)$ for $g=ij$. Then
+\begin{equation}\label{local}
+ |h_\alpha|\le2\rho_\alpha,\qquad
+ t\sum_g c_g(\nabla_g K\alpha)^2 r_g^2\le8\rho_\alpha^2 .
+\end{equation}
+Indeed the second left side for the singleton $\oei_i$ is at most $2r_i^2$ by \eqref{T}. Taking the difference of two singleton columns proves the stated bound.
+
+\subsection{An ellipsoid of charges}
+
+For $D>0$ use the space of charges supported on $\{i\ne a:r_i\le D\}$ with the Hilbert norm
+\begin{equation}\label{ell}
+ \|\alpha\|_D^2=\alpha^T K\alpha+
+ \frac{h_\alpha^2+t\sum_g c_g r_g^2(\nabla_g K\alpha)^2
+                 +\sum_{i\ne a}r_i^2\alpha_i^2}{D^2}.
+\end{equation}
+Denote its closed unit ball by $\mathcal B_D$. These balls are nested as $D$ increases. A letter with charge in $\mathcal B_D$ will be called a letter of scale at most $D$. By \eqref{local} each normalized difference with $\rho_\alpha\le D$ has $\|\alpha\|_D\le4$. Rescaling such a letter to lie in $\mathcal B_D$ costs a factor of at most four. We use this conversion only for a bounded number of new letters at each step.
+
+The point of \eqref{ell} is that a scalar contraction with any number of letters from $\mathcal B_D$ can be treated as one term. We first extend our current estimates to all charges in the ball.
+
+\begin{lemma}\label{walks}
+The comparison vector satisfies
+\begin{equation}\label{vs}
+ VS\le (1+8n)S .
+\end{equation}
+Also $0\le W_b-P_b(t)\lesssim nt W_b$.
+\end{lemma}
+\begin{proof}
+Let $\Pi$ be the diagonal projection onto singleton indices. For all indices $u,j,k$, splitting walks at the first visit to $j$ gives
+\[
+ V_{uj} V_{jk}\le V_{uk} V_{jj}.
+\]
+In fact the sum of weights of walks from $u$ first reaching $j$ at the end is $V_{uj}/V_{jj}$, and appending all walks to $k$ counts a subset of the walks contributing to $V_{uk}$. Since $V$ has row sums at most two,
+\begin{equation}\label{first}
+ V\Pi V\le2n V .
+\end{equation}
+By the triple of entries in \eqref{T}, $TS\le2T\Pi W^\epsilon$. Therefore
+$VS=S+tVTS\le S+2V\Pi W^\epsilon\le S+4n W^\epsilon$.
+Apply \eqref{sum}.
+
+For the truncation bound assign to each state $\xi$ a vertex $x\in\supp\xi$ maximizing $W_x$, breaking ties arbitrarily. Then $W_\xi\le4W_x$ by \eqref{sum} at $\epsilon=0$. A walk of length at least $n-1$ has two states assigned to the same vertex $x$ at different times. For each $x$, the sum of prefix weights from $b$ to states assigned to $x$ is at most $2V_{bx}$. Indeed, in each row of $T$ the combined weight of two-vertex states containing $x$ is at most the weight of the singleton $x$. Apply this at the last step and include the length-zero prefix separately.
+
+The segment between the two visits has positive length, so its total weight from any starting state is at most $\|V-I\|_\infty\lesssim t$ in the maximum row-sum norm. The total suffix weight including the terminal factor $h_\xi^2$ is at most $4W_x$ from any state assigned to $x$. Summing over the repeated vertex and using \eqref{first} proves
+\[
+ W_b-P_b(t)\lesssim t\sum_{x\ne a} V_{bx} W_x\lesssim nt W_b .
+\]
+\end{proof}
+
+\section{A decomposition of cubic currents}
+
+On three distinct vertices $i,j,k$ take a homogeneous polynomial $Q$ in the six formal generators, with monomial coefficients of modulus at most one, alternating under simultaneous permutation of the vertex labels. The variables at a grounded vertex are kept formal until evaluation. Put $r=\max(r_i,r_j,r_k)$. Suppose $0<d\le1$ and $L_*\ge1$ satisfy
+\begin{equation}\label{triangle}
+ \begin{aligned}
+ \max_{u,w\in\{i,j,k\}}\sqrt{\rr_c(u,w)}&\le d,\\
+ \osc_{\{i,j,k\}} K\beta&\le 6L_* d\,D/(\sqrt t\,r)
+          \quad\text{for all }D>0,\ \beta\in\mathcal B_D .
+ \end{aligned}
+\end{equation}
+Here oscillation is the difference between maximum and minimum. Call $U=Q/d^2$ an alternating insertion, with scale $\sigma=r/d$ and multiplier $L_*$. We use only the triangle sums
+\begin{equation}\label{family}
+ Q=P_{ij}+P_{jk}+P_{ki},\qquad
+ P_{ij}\in\{A_{ij},B_{ij},y_i y_j,z_i z_j,z_i y_j-z_j y_i\},
+\end{equation}
+where the same polynomial is used on all three edges. Each has degree two or three.
+
+Expand the generators at two vertices as the generators at the third plus differences. Equating either of the first two vertices with the third makes $Q$ zero by alternation. Thus every surviving term contains at least two differences. Divide two by $d$ and expand any remaining differences into raw letters. This represents $U$ as a bounded sum of products of normalized letters with $\rho_\alpha\le\sigma$, with absolute bounds on coefficients. Likewise a partial derivative in one vertex is antisymmetric in the other two. Each term of its difference expansion contains at least one difference. These facts also hold when a grounded vertex is evaluated at zero.
+
+\subsection{Contraction of weighted paths}
+
+\begin{lemma}\label{median}
+Assign positive costs $w_g$ to the edges of a path. Erasing an internal vertex merges its two incident edges, adding their costs. Charge the square root of the merged cost at each step. The internal vertices can be erased with total charge at most $C\sum_g\sqrt{w_g}$ for an absolute $C$.
+\end{lemma}
+\begin{proof}
+In an interval of total cost $S$ choose a median edge, so that each open side has cost at most $S/2$. Recursively merge each nonempty side to a single edge, retaining its endpoints. Then merge the median edge with the remaining side edges in at most two steps. Charge the latter steps to the original edges of the interval in proportion to their costs. Edge $g$ pays at most $2w_g/\sqrt S$. Over the nested intervals containing $g$, successive values of $S$ decrease by factors of at least two and remain at least $w_g$. Thus the total paid by $g$ is at most $2(1-2^{-1/2})^{-1}\sqrt{w_g}$.
+\end{proof}
+
+\subsection{The two resistance metrics}
+
+We use the original network and a second network with edge conductances $\widetilde c_g=c_g r_g^2$. Both are connected because $\epsilon>0$. Let $R_g$ and $\widetilde R_g$ be the two effective resistances across $g$, and give each original positive edge the cost
+\begin{equation}\label{rescost}
+ w_g^*=R_g+r_g^2\widetilde R_g,\qquad
+ \sum_g c_g w_g^*=2(n-1).
+\end{equation}
+Indeed $\sum_g c_g R_g=\operatorname{tr}(K L)=n-1$ on the reduced space, and the same computation applies to the second network. We use the triangle inequality for effective resistance in both networks. Grounding the middle vertex, the resistance between the other two is the sum of the two diagonal entries of the inverse reduced Laplacian minus twice the off-diagonal entry. The latter entry is nonnegative by the maximum principle.
+
+\begin{lemma}\label{paths}
+For $\alpha\in\mathcal B_D$, $p=K\alpha$, orient the nonzero currents $c_g|\nabla_g p|$ downhill. They decompose into directed simple paths, with strengths $\gamma$ and endpoints $x,y$ depending on the path. For
+\[
+ d_0=\max\{\sqrt{\rr_c(x,y)},\ r_x/D,\ r_y/D\}
+\]
+one has $d_0\le1$, $\sum_{\rm paths}\gamma d_0\le 2\sqrt n$ and
+\[
+ \alpha=\sum_{\rm paths}\gamma d_0
+        \frac{\oei_x-\oei_y}{d_0}.
+\]
+\end{lemma}
+\begin{proof}
+Give the root the charge that makes the total zero. The directed flow is acyclic with divergence equal to these charges. Decompose it into source-to-sink paths, for example by adjoining a common source and sink with the given supplies and demands, then successively subtracting a minimum path flow. Every endpoint has radius at most $D$. Since each source sends exactly its supply and each sink receives its demand,
+\[
+ \sum_{\rm paths}\gamma\max(r_x,r_y)
+ \le\sum_{i\ne a}|\alpha_i|r_i\le\sqrt n D.
+\]
+By the resistance triangle inequality and Cauchy--Schwarz,
+\[
+ \sum_{\rm paths}\gamma\sqrt{\rr_c(x,y)}
+ \le\sum_g c_g|\nabla_g p|\sqrt{R_g}\le\sqrt{n-1}.
+\]
+These estimates and the divergence identity give the result.
+\end{proof}
+
+\begin{proposition}\label{flow}
+For $\alpha\in\mathcal B_D$ and $p=K\alpha$, each of $A_p,B_p$ is a sum $\sum_j m_j U_j$ of cubic terms of two kinds. Each is either an alternating insertion with parameters $\sigma_j,L_j$, or an ordinary product of letters of scales at most $\sigma_j$, with $L_j=1$. The sums satisfy
+\begin{equation}\label{flowbound}
+ \sum_j |m_j|\lesssim n\chi,\qquad
+ \sum_j |m_j|\sigma_j L_j\lesssim\sqrt n D/u,\qquad
+ \sum_{j\ {\rm ordinary}} |m_j|\lesssim\sqrt n .
+\end{equation}
+Every ordinary term has $\sigma_j\le D$. For the alternating terms one has
+\begin{equation}\label{singleflow}
+ \sum_{j\ {\rm alternating}} |m_j|\sigma_j L_j
+ \lesssim\sum_g c_g|\nabla_g p| r_g\sqrt{w_g^*}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the path decomposition of Lemma~\ref{paths}. For each path write $P_{ij}$ for either $A_{ij}$ or $B_{ij}$. When we shorten $i,j,k$ to $i,k$, the correction is the alternating sum $Q=P_{ij}+P_{jk}+P_{ki}$. After all shortenings the remaining term on this path is $\gamma d_0(P_{xy}/d_0)$. Its antisymmetry gives at least one difference, to which we assign the divisor $d_0$. The resulting ordinary terms have coefficients of order $\gamma d_0$ and scale at most $D$ by Lemma~\ref{paths} and \eqref{ell}.
+
+We keep both original endpoints and process internal vertices in decreasing order of their levels $s=\lfloor\log_2 r_j\rfloor$, giving the grounded vertex level $-\infty$. At each level take every maximal consecutive run of the remaining internal vertices of that level. Include its two outside neighbors, which are retained. Leave the first and last vertices of the run in place until its remaining vertices have been erased. Apply Lemma~\ref{median} between those two vertices, with each current edge carrying the sum of the costs $w_g^*$ of its original edges. Erasing the one or two reserved vertices at the end adds at most twice the square root of the total cost on the interval, which is at most twice the sum of the original square roots. Different runs at one level use disjoint sets of original edges.
+
+For one shortening let $\mathcal J$ denote the original path edges from $i$ to $k$ through $j$.
+
+\emph{Steps next to an endpoint.}
+If the erased vertex $j$ is the root or has a neighbor of level strictly higher than its own, orient the triple so that $i$ is such a higher neighbor, reversing the sign if needed. When a grounded internal vertex is erased its two neighbors are the original endpoints. In either case $i$ is an original endpoint, since all higher internal vertices have already been erased. We have $r_j,r_k\le D$, as $k$ is either the other endpoint or an internal vertex of level at most that of $j$. The triangle vanishes upon identifying $j$ and $k$. Expand about $k$ and divide one difference on this pair by
+\[
+ d_*=\max\{\sqrt{\rr_c(j,k)},r_j/D,r_k/D\}\le1 .
+\]
+This gives ordinary terms with scale bound $D$ and total coefficient $O(\gamma d_*)$.
+
+For a fixed side $i$ of a path, the intervals between $j$ and $k$ at these steps are disjoint in their original edges, since the neighbor of $i$ moves monotonically along the path. Hence the square-root resistance terms cost at most
+\[
+ 2\sum_g c_g|\nabla_g p|\sqrt{R_g}\le 2\sqrt n .
+\]
+At each finite level $s$ there are at most two contacts with $i$ by the order of erasure. Unless $k$ is the other endpoint we have $r_j,r_k<2^{s+1}\le r_i$. Thus the sum of these radii is bounded by a constant times $r_i$ by a geometric series. The one step touching both endpoints costs at most $2\max(r_x,r_y)$ in radii. Lemma~\ref{paths} now gives the last bound of \eqref{flowbound}, including the final endpoint terms.
+
+\emph{Alternating terms.}
+Put
+\[
+ d'=\Big(\sum_{g\in\mathcal J}w_g^*\Big)^{1/2},\qquad
+ d=\min\Big\{1,\Big(\sum_{g\in\mathcal J}R_g\Big)^{1/2}\Big\},
+ \qquad L_*=d'/d .
+\]
+The first line of \eqref{triangle} follows from the resistance triangle inequality and $\Delta(c)\le1$. The coefficient of $Q/d^2$ is $m=\gamma d^2$. Since $d^2\le\sum_{g\in\mathcal J}R_g$ and a path has at most $n$ shortenings,
+\[
+ \sum_{\rm alternating}m
+ \le n\sum_g c_g|\nabla_g p|R_g
+ \le n\chi
+\]
+by \eqref{energy}. This explains why the second moment in \eqref{twocomp} enters the proof.
+
+At such a step, $r<2^{s+1}$ and every original edge in $\mathcal J$ touches a vertex of radius at least $2^s$. Indeed that vertex can be taken to be the vertex now erased or one erased at the same or a higher level. Hence $r_g\ge r/2$ throughout $\mathcal J$. For any $D_1>0$ and $\beta\in\mathcal B_{D_1}$, the resistance inequality in the second network, its triangle inequality and \eqref{ell} give
+\[
+ \osc_{\{i,j,k\}} K\beta
+ \le\Big(\sum_{g\in\mathcal J}\widetilde R_g\Big)^{1/2}
+       \Big(\sum_g c_g r_g^2(\nabla_g K\beta)^2\Big)^{1/2}
+ \le \frac{6 d'D_1}{\sqrt t\,r}.
+\]
+This is \eqref{triangle} with $L_*=d'/d$, and $m\sigma L_*=\gamma d'r$.
+
+For a fixed path at level $s$, Lemma~\ref{median} bounds the sum of $d'r$ over these alternating steps by
+\[
+ C 2^s\sum_{g\ {\rm in\ the\ runs}}\sqrt{w_g^*}.
+\]
+Indeed a merged edge contributes at most the sum of the square roots of its original costs. Even for a run with a larger endpoint, every original edge in the run has $r_g\ge2^s$. Summing the geometric series in $s$, each original edge is charged at most $C r_g\sqrt{w_g^*}$. Sum over paths with their strengths, then apply \eqref{ell} and \eqref{rescost} to obtain
+\[
+ \sum_{\rm alternating}m\sigma L_*
+ \lesssim\sum_g c_g|\nabla_g p|r_g\sqrt{w_g^*}
+ \lesssim\sqrt n\,D/\sqrt t .
+\]
+The ordinary terms contribute at most $C\sqrt n D$ to the first moment, proving \eqref{flowbound} and \eqref{singleflow}.
+\end{proof}
+
+\section{Bounds for insertions}
+
+A word is an ordered product of letters of the two types $z,y$, with charge bounds specified below. To remove a letter of charge $\alpha$, apply \eqref{ibp} with $p=K\alpha$ to the remaining factors, moving the selected letter to the front and using \eqref{dif}. For example,
+\begin{equation}\label{remove}
+ C(y_\alpha P)=-C(D_p P)-t C(A_p P)-h_\alpha\la G P\ra .
+\end{equation}
+The version for $z_\alpha$ uses $\dd_p,B_p,\gb$ with the signs from \eqref{dif}. The last term will be called the contact term. For expectations without $C$ the contact term is absent.
+
+A derivative on a normalized difference of charge $\beta=(\oei_i-\oei_j)/d_\beta$ yields a scalar of modulus at most one and possibly a term with factor $t$. The latter has the expansion, up to sign,
+\begin{equation}\label{corr}
+ \frac{p_i n_i-p_j n_j}{d_\beta}
+ =\frac{p_i-p_j}{d_\beta}n_i+
+ p_j\left(\frac{z_i-z_j}{d_\beta}y_i+z_j\frac{y_i-y_j}{d_\beta}\right).
+\end{equation}
+All coefficients after normalization have modulus at most one by \eqref{energy}. A scalar contraction removes two letters. The correction preserves total length and has at most one normalized difference, with the original endpoints.
+
+For a general charge $\beta\in\mathcal B_D$, the scalar term is $\alpha^T K\beta$ up to sign and has modulus at most one. For the correction alone, apply Lemma~\ref{paths} to $\beta$ and expand by \eqref{corr}. This costs a sum of absolute coefficients $O(\sqrt n)$ after factoring out $t$, with all new letters in $\mathcal B_D$ up to the absolute factors of \eqref{ell}. We can estimate the corrections on a whole group more efficiently by using a second rotation.
+
+\begin{lemma}\label{rotate}
+Fix a charge $\alpha$ with $\alpha^T K\alpha\le1$. In removing a letter of charge $\alpha$, the scalar contractions with any group of other letters of one type having charges in the same ball $\mathcal B_D$ can be bounded by a single contraction of coefficient at most one. The remaining charges stay in $\mathcal B_D$.
+\end{lemma}
+\begin{proof}
+The expression is alternating multilinear in that group of charges. If they are dependent it vanishes. Otherwise orthonormalize them for the Hilbert norm \eqref{ell}, at the cost of a determinant of modulus at most one by Hadamard's inequality. Rotate the resulting orthonormal basis so that the linear functional $\beta\mapsto\alpha^T K\beta$ is zero on all but at most one basis vector. Its norm is at most one. The rotation changes the product by at most a sign. This operation can be made on the entire word before applying the derivative, so the correction estimates still apply.
+\end{proof}
+
+\begin{lemma}\label{wholecorr}
+When a letter with $K$-norm at most one is removed, the derivative corrections on a group of other letters of one type in $\mathcal B_D$ have total cost $O(nt)$. More precisely, the result is a sum of words in which a letter of the group is replaced by two letters in $\mathcal B_D$, the others in the group may be rotated within the ball, and the absolute coefficients sum to $O(nt)$. For a bounded number of letters the cost is $O(\sqrt n\,t)$.
+\end{lemma}
+\begin{proof}
+The last assertion follows from Lemma~\ref{paths} and \eqref{corr}. For an arbitrary group let $S_D=\{i\ne a:r_i\le D\}$ and put
+\[
+ K_\#=K_{S_D S_D}+\operatorname{diag}_{i\in S_D}(r_i^2/D^2).
+\]
+This is the inverse grounded Laplacian of a network on $S_D$ and the root. Attach a leaf to each $i\in S_D$ by an edge of resistance $r_i^2/D^2$. With current injected only at the leaves and the root, the potential at leaf $i$ is the old potential at $i$ plus $r_i^2/D^2$ times its injection. Eliminate the old nonroot vertices from the Laplacian, retaining the leaves and the root. Each elimination adds nonnegative conductances between the neighbors of the eliminated vertex. The resulting network therefore has the claimed inverse. Write $c_g^\#$ for its conductances and $R_g^\#=R_g+(r_i^2+r_j^2)/D^2$ for its resistances, including grounded edges. Here $R_g$ means the original effective resistance between $i$ and $j$, even when they were not adjacent.
+
+With $b_g=\oei_i-\oei_j$, each charge in the group has the expansion
+\[
+ \beta=\sum_g c_g^\#(b_g^T K_\#\beta)b_g .
+\]
+Fix $g$. The linear functional $b_g^T K_\#\beta$ has norm at most $\sqrt{R_g^\#}$ on the space \eqref{ell}, because that norm dominates the $K_\#$-norm. The signed sum of the words with one letter deleted is therefore a single exterior product at cost at most $\sqrt{R_g^\#}$ by the rotation of Lemma~\ref{rotate}. This rotation can be taken separately for each edge. The even factor $p_i n_i-p_j n_j$ moves to the front without changing signs. By \eqref{corr} with divisor $\max(\sqrt{R_g},r_i/D,r_j/D)$ its expansion costs $O(\sqrt{R_g^\#})$ and uses letters in $\mathcal B_D$ after the bounded rescaling from \eqref{ell}. The total cost is
+$O(t\sum_g c_g^\# R_g^\#)=O(nt)$ by the trace identity.
+\end{proof}
+
+\subsection{The contact term}
+
+\begin{lemma}\label{odd}
+For some absolute $A_0\ge 2$, if $P$ is a word of length $k\ge1$ whose letters have scales at most $D$, then
+\[
+ |\la G P\ra|+|\la\gb P\ra|\lesssim A_0^{k-1} D .
+\]
+\end{lemma}
+\begin{proof}
+Enlarge the two insertions to the family
+\[
+ G,\quad\gb,\quad Y=y_vy_o,\quad Z=z_vz_o,\quad U_0=z_o y_v-z_v y_o .
+\]
+All have zero expectation by the symmetries in Section~2. Simultaneous differentiation of both formal endpoints preserves their span. For clarity, write $\mathcal D_z$ for the sum of $(1-t n_i)\partial_{z_i}$ over $i=v,o$, and similarly for $\mathcal D_y$. The identities are
+\[
+\begin{array}{c|ccccc}
+ &G&\gb&Y&Z&U_0\\ \hline
+ \mathcal D_z&2tY&-tU_0&0&-\gb&G\\
+ \mathcal D_y&tU_0&-2tZ&-G&0&\gb
+\end{array}
+\]
+and are evaluated after formal differentiation if an endpoint is grounded.
+
+Let $J_o$ be the supremum of the absolute expectations with one of these insertions and a nonempty word, divided by $A_0^{k-1}D$. It is finite at fixed $c,t,\epsilon$ since the supporting space of $\mathcal B_D$ is zero below the least nonroot radius. Remove a letter of charge $\alpha$ using the expectation identity. On the insertion split the derivative into a simultaneous one with coefficient $p_o$ and a remainder with coefficient $h_\alpha$. The simultaneous derivative costs $O(J_o/A_0)$ after division, including the case when the outside word becomes empty. The remainder costs $O(1)$ by \eqref{ell} and Lemma~\ref{mom}. Derivatives on other letters cost $O((A_0^{-2}+nt)J_o)$ by Lemma~\ref{rotate} and Lemma~\ref{wholecorr}. For the cubic term use Proposition~\ref{flow} and expand each insertion into normalized words of length three. Its contribution to the ratio is at most
+\[
+ Ct A_0^2 J_o\sum_j |m_j|(1+\sigma_j/D)
+ \lesssim A_0^2 b_* J_o .
+\]
+Thus $J_o\lesssim1+(A_0^{-1}+A_0^2 b_*)J_o$. Choosing $A_0$ large and then $c_0$ small proves the lemma.
+\end{proof}
+
+\subsection{Wick products of arbitrary length}
+
+The next estimates separate one ordinary derivative from all higher terms. We keep the remaining letters in Wick form. This makes it possible to remove one letter without ever forming scalar contractions within the group that remains.
+
+For a letter $a$ of charge $\alpha$ define the constant-coefficient derivation
+\[
+ \partial_a^0=
+ \begin{cases}
+ \sum_i (K\alpha)_i\partial_{y_i},& a=z_\alpha,\\
+ -\sum_i (K\alpha)_i\partial_{z_i},& a=y_\alpha.
+ \end{cases}
+\]
+Here $a$ denotes a letter only within formulas about words. For two letters put $[a,b]=\partial_a^0 b$, the antisymmetric Gaussian pairing from Lemma~\ref{mom}. Define the Wick map on words of all lengths by $\mathcal W(1)=1$ and
+\[
+ \mathcal W(aR)=a\mathcal W(R)-\partial_a^0\mathcal W(R).
+\]
+For instance,
+\[
+ \begin{aligned}
+ \mathcal W(1)&=1,\qquad \mathcal W(a)=a,\\
+ \mathcal W(ab)&=ab-[a,b],\\
+ \mathcal W(abc)&=abc-[a,b]c+[a,c]b-[b,c]a .
+ \end{aligned}
+\]
+The operators $a-\partial_a^0$, where $a$ acts by left multiplication, anticommute because $[a,b]+[b,a]=0$. Thus $\mathcal W$ is an alternating multilinear map on each exterior power. Also $\partial_b^0\mathcal W(R)=\mathcal W(\partial_b^0R)$ by the graded product rule. Write $\mathcal L Q=Q-\mathcal W(Q)$ on cubics.
+
+Define $\mathcal E_a(P)=C(aP)-C(\partial_a^0 P)$. By \eqref{remove} and its $z$ version, this is the sum of derivative corrections, contact and interaction terms. For any word $R$ and any polynomial $Q$,
+\begin{equation}\label{wickremove}
+ C(\mathcal W(aR)Q)
+ =(-1)^{|R|} C(\mathcal W(R)\partial_a^0 Q)
+     +\mathcal E_a(\mathcal W(R) Q).
+\end{equation}
+This follows from the recursion and the graded product rule. The identity removes all scalar contractions with the remaining letters of $R$.
+
+We record three rules for estimating these expressions. First, $\mathcal W(R)$ is a sum over subsets of positions in $R$ that are contracted in pairs. The signed coefficient for any one subset is zero unless the numbers of $z$ and $y$ in it agree. Otherwise it is, up to sign, the determinant of their pairings, by expansion of the recursion. Its modulus is at most one for charges of $K$-norm at most one. By Lemma~\ref{odd}, for any $A\ge 2A_0$,
+\begin{equation}\label{wickodd}
+ |\la G\mathcal W(R)M\ra|+|\la\gb\mathcal W(R)M\ra|
+ \lesssim A^{k-1}D
+\end{equation}
+if all $k=|R|+|M|\ge1$ letters lie in $\mathcal B_D$. Indeed there are at most $2^k$ subsets and a constant left under $G$ or $\gb$ has zero expectation.
+
+Second, the Wick map is triangular with identity on the diagonal when ordered by degree. Thus each polynomial has a unique expansion into Wick images of its homogeneous components after applying the inverse map. In particular a product of one ordinary letter $a$ with a Wick word has the expansion
+\[
+ a\mathcal W(R)=\mathcal W(aR)+\mathcal W(\partial_a^0 R).
+\]
+By Lemma~\ref{rotate}, if the letters of $R$ are in one ball and $a$ has $K$-norm at most one, the second term costs at most one Wick word in the same ball. Inserting a bounded number of ordinary letters into a Wick word thus costs only an absolute factor, independent of its length. We can increase the common scale to include the new letters. When speaking of the component of length $j$ we mean the summand $\mathcal W(R_j)$ with $R_j$ homogeneous of degree $j$ in this expansion.
+
+Third, Lemma~\ref{wholecorr} applies to the letters inside a Wick word. A constant partial derivative commutes with $\mathcal W$, so each correction is an ordinary quadratic factor multiplying the Wick image of the word with one letter deleted. The rotation for each edge in that lemma still applies to the deleted-letter sum. The bound is $O(nt)$ for a whole group, or $O(\sqrt n\,t)$ at bounded length, before inserting the new pair into the remaining Wick word.
+
+\subsection{Three estimates for centered expectations}
+
+Start with the quantity
+\[
+ N_0=\max_{i,j\ne a}\frac{|C(z_i y_j)|}{\max(r_i^2,r_j^2)},
+ \qquad K_0=1+N_0 .
+\]
+We will bound expectations of arbitrary words in terms of $K_0$ and then use the exact response equation to bound $N_0$ itself.
+
+For the rest of the proof let $F_k=A^k$, where $A\ge2A_0$ is an absolute constant to be chosen. All the suprema below use a nonempty word $O$ of low-scale letters in $\mathcal B_D$ and total length $k$ before contractions. The other letters or insertion are specified separately. Only nonzero expressions with even total length need be retained.
+
+\emph{An ordinary word.}
+Let $N$ be the supremum of
+\begin{equation}\label{N}
+ \frac{|C(\mathcal W(O)M)|}{F_{k-2} H D},
+ \qquad k=|O|+|M|,\qquad 0<D\le H ,
+\end{equation}
+where $M=1$ or $M$ is one normalized difference of scale at most $H$, with both endpoint radii at most $D$. Here $H$ is a scale bound, distinct from the indexed response $H_\xi$.
+
+\emph{One or two marked letters.}
+The derivative of a cubic triangle can leave two letters with larger endpoint radii. Let $N_1$ be the supremum of
+\begin{equation}\label{marked}
+ \frac{|C(\mathcal W(O)M)|}{F_{k-2}\sigma(D+ur)},
+ \qquad k=|O|+|M|,\qquad 0<D\le r\le\sigma ,
+\end{equation}
+where $M$ contains one or both of the following marks.
+\begin{itemize}
+ \item A normalized difference with divisor at least $r/\sigma$ between two vertices of radii at most $r$.
+ \item A raw letter of radius at most $r$.
+\end{itemize}
+If both marks occur without a low-scale word, their centered expectation is at most $2N_0\sigma r$ by expanding the difference. In \eqref{marked} the nonempty Wick word will let us replace the scale $r$ in this bound by $D+ur$.
+
+\emph{One alternating insertion.}
+Let $U$ range over the triangle insertions \eqref{triangle}--\eqref{family} of degree $q=2,3$, with parameters $L_*,\sigma$, and suppose $D\le\sigma$. Let $J$ be the supremum of both types of ratios
+\begin{equation}\label{J}
+ \frac{|C(\mathcal W(O)U)|}{F_{k-4} L_*\sigma D}
+ \quad (|O|\ge2,\ k=|O|+q),\qquad
+ \frac{|\mathcal E_a(U)|}{L_*\sigma D}
+ \quad(q=3,\ a\in\mathcal B_D).
+\end{equation}
+In the last ratio the condition on $a$ refers to its charge.
+
+These suprema are finite at fixed $c,t,\epsilon$. Alternation bounds the length of the Wick word by $2(n-1)$. Every nonzero low-scale letter has scale at least the minimum nonroot radius. The minimum resistance between distinct vertices is also positive. These bounds suffice since all denominators use scales bounded from below.
+
+For the five triangle sums \eqref{family}, $C(U)=0$ by charge balance or symmetry. They are closed under simultaneous differentiation. In the following table each heading denotes the triangle sum of that edge polynomial, with $Y_{ij}=y_i y_j$, $Z_{ij}=z_i z_j$ and $S_{ij}=z_i y_j-z_j y_i$ used locally. The derivations sum over the three vertices.
+\[
+ \begin{array}{c|ccccc}
+ & A&B&Y&Z&S\\ \hline
+ \mathcal D_z &2Y&-S&0&tB&-tA\\
+ \mathcal D_y &-S&2Z&-tA&0&tB
+ \end{array}
+\]
+For example $\mathcal D_y A_{ij}=-S_{ij}+n_i-n_j$ before the cyclic sum. The last two terms cancel in the sum. As before keep grounded variables formal until evaluation.
+
+For $a$ of charge $\alpha\in\mathcal B_D$ write the derivative on $U$ as the simultaneous derivative times the value of $p=K\alpha$ at one vertex, plus terms proportional to differences of $p$. With $\eta_U$ the oscillation on the three vertices, \eqref{energy} and \eqref{triangle} give
+\begin{equation}\label{eta}
+ \eta_U/d\le1,\qquad (\eta_U/d)r\le6 L_* D/u .
+\end{equation}
+Normalize one surviving difference by $d$ in each partial derivative. The remaining coefficient is $O(\eta_U/d)$. The degree-lowering part leaves at most the two marks in \eqref{marked}. A correction carrying $t$ still has a difference, since multiplication by $n_i$ preserves antisymmetry in the other two labels. All other letters on the triangle are raw. For $q=3$ the simultaneous ordinary derivative has zero centered expectation. In particular
+\begin{equation}\label{principal}
+ |C(\partial_a^0 U)|\lesssim
+ N_0 r^2 \eta_U/d^2\lesssim N_0 L_*\sigma D/u .
+\end{equation}
+
+\begin{proposition}\label{bounds}
+With $A$ sufficiently large and then $c_0$ sufficiently small, one has
+\[
+ X:=N+N_1+J\lesssim \chi K_0 .
+\]
+\end{proposition}
+
+The factor $1/u$ in \eqref{principal} explains the subtraction in the second ratio of \eqref{J}. Estimating this derivative separately on each triangle would lose a factor of order $\sqrt n$ after summation. We show how to sum it exactly on a full current and estimate the cost of removing a range of scales.
+
+\subsection{Summing the surviving contractions}
+
+Let $I=A_p$ or $B_p$ for $p=K\alpha$, $\alpha\in\mathcal B_D$, and write $I=\sum_j m_j U_j$ as in Proposition~\ref{flow}. For $H\ge D$ let $I_{\le H},I_{>H}$ be the two sums obtained by comparing $\sigma_j$ with $H$. The latter contains only alternating terms. We use repeatedly
+\begin{equation}\label{cutflow}
+ \begin{aligned}
+ t\sum_j |m_j|&\lesssim b_*^2,&
+ t\sum_j |m_j|L_j\sigma_j&\lesssim b_* D,\\
+ t\sum_{\sigma_j>H}|m_j|&\lesssim b_* D/H,&
+ t\sum_{\sigma_j\le H}|m_j|\sigma_j^2&\lesssim b_* D H .
+ \end{aligned}
+\end{equation}
+These follow from \eqref{flowbound} and \eqref{small}.
+
+For any potentials $p=K\alpha$ and $q=K\beta$, denote by $\partial_q^y$ the constant-coefficient derivative $\sum_i q_i\partial_{y_i}$, and similarly for $z$. The calculation in Proposition~\ref{response}, with a different derivative direction and without the factors $1-t n_i$, gives
+\begin{equation}\label{mixedformula}
+ \begin{aligned}
+ C(\partial_q^y A_p)
+ &= C\Big(\sum_i q_i \alpha_i n_i\Big)\\
+ &\quad-\sum_{g=ij}c_g\nabla_g p\,\nabla_g q\,
+     C\left(n_i+n_j+\tfrac12(z_i y_j+z_j y_i)\right).
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}\label{high}
+For a word $R$ of odd length $\ell$ in $\mathcal B_H$, $H\ge D$, one has
+\begin{equation}\label{highbound}
+ t|C(\mathcal W(R)I_{>H})|\lesssim F_{\ell-1}(K_0+b_* X)DH.
+\end{equation}
+The estimate still holds if a bounded number of letters are multiplied outside the Wick product and included in the total length $\ell$, with the constant depending only on their number.
+\end{lemma}
+\begin{proof}
+For $\ell\ge3$, apply the first estimate in \eqref{J} and sum by \eqref{cutflow}. For $\ell=1$, with $R=a$ of charge $\beta\in\mathcal B_H$, the second estimate in \eqref{J} bounds the error $\mathcal E_a$ in the same manner.
+
+For the remaining derivative we first use the full current. The possible nonzero cases in $C(\partial_a^0 I)$ are \eqref{mixedformula} and its image under the symmetry of Section~2, up to sign. The local term after multiplication by $t$ is bounded by
+\[
+ tN_0\sum_i|\alpha_i|r_i^2\le t N_0\sqrt n D^2 .
+\]
+Here we used the support of $\alpha$ and \eqref{ell}. The gradient term costs at most $3N_0 D H$ by the two weighted energy bounds in \eqref{ell}. To pass from $I$ to $I_{>H}$, expand each omitted $U_j$ into normalized letters. Differentiating one and using \eqref{N} at length two gives $|C(\partial_a^0 U_j)|\lesssim N\sigma_j^2$ since each scalar pairing is bounded. The cost of removing these terms is $O(b_* N D H)$ by \eqref{cutflow}. Finally, extra ordinary letters are inserted by the second Wick rule, independently of $j$. Each resulting length is odd and at most $\ell$.
+\end{proof}
+
+\begin{lemma}\label{low}
+Let $R$ be a word in $\mathcal B_D$, possibly empty. Denote the scalar and linear components of $\mathcal W(R)I$ by $s$ and $a_\nu$, respectively. We may sum over two types of letter when needed. Then
+\begin{equation}\label{scalar}
+ |s|\lesssim\chi,\qquad \sum_i r_i|\nu_i|\lesssim \chi D/u .
+\end{equation}
+Write $s_{\le H},a_{\nu_{\le H}}$ for the same components with $I$ replaced by $I_{\le H}$. For $H\ge D$ one has
+\begin{equation}\label{smallscalar}
+ t|s_{\le H}|\lesssim t\chi+b_* D/H .
+\end{equation}
+For any alternating cubic $U$ of scale $\sigma=H$ and multiplier $L_*$ one has
+\begin{equation}\label{smalllinear}
+ t|C(\partial_{a_{\nu_{\le H}}}^0 U)|
+ \lesssim L_*\sigma D\,(\chi K_0+b_*N).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A scalar component requires $|R|=1$ or $3$, and a linear component requires $|R|=0,2$ or $4$. In fact each letter of $R$ disappearing in the Wick expansion must contract with a letter of the cubic. Thus all expressions here have bounded length.
+
+For the scalar, each edge gives a bounded sum of products of entries of $K$ and of potentials $K\beta$ at its endpoints, with $\beta$ among the letters of $R$. The sum changes sign on exchanging the endpoints because the edge cubic does. It vanishes upon replacing one endpoint by the other. The absolute value before multiplication by $c_g\nabla_g p$ is therefore bounded by
+\[
+ C\Big(R_g+\sum_{\beta\ {\rm in}\ R}|\nabla_g K\beta|\Big).
+\]
+Indeed $0\le K_{ii}-K_{ij}\le R_g$ by the maximum principle applied to both singleton potentials, and $|K_{ii}-K_{jj}|\le R_g$. All factors in the products have modulus at most one. Summing by Cauchy--Schwarz and \eqref{energy} proves the first estimate in \eqref{scalar}.
+
+To make the signs in the linear component explicit, write $\mu_0$ for the Gaussian expectation of Lemma~\ref{mom}. One has $\mu_0(\mathcal W(P))=0$ for every nonempty word $P$, by the recursion and Gaussian integration by parts. Thus the scalar component of a polynomial equals its Gaussian expectation. As partial derivatives commute with $\mathcal W$, the coefficient of any generator $x$ in the linear component of $\mathcal W(R)I$ is
+\[
+ \mu_0\big(\mathcal W(\partial_x R)I\big)
+ +(-1)^{|R|}\mu_0\big(\mathcal W(R)\partial_x I\big).
+\]
+
+First suppose the surviving letter belongs to $R$. Its coefficient is, up to sign, the preceding scalar contraction with that letter deleted. The sign is determined by the position of the surviving letter in $R$ and is common to all edges. The surviving charge satisfies $\sum_i r_i|\beta_i|\le\sqrt n D\le D/u$. Now suppose a letter at an endpoint $i$ survives. Orient the incident edges away from $i$ and replace all neighboring values at $j$ in the contraction by those at $i$. The resulting coefficient at $i$ is bounded by a constant times $|\alpha_i|$ because $\sum_j c_{ij}(p_i-p_j)=\alpha_i$. The cost of the replacement is at most
+\[
+ C\sum_{g\ni i} c_g|\nabla_g p|
+       \Big(R_g+\sum_{\beta\ {\rm in}\ R}|\nabla_g K\beta|\Big).
+\]
+After multiplication by $r_i$ and summation over $i$, the divergence term costs $O(\sqrt n D)$ and the displayed terms cost $O(\chi D/u)$ by the weighted energy of $p$. This proves \eqref{scalar}.
+
+For each excluded $U_j$ with $\sigma_j>H$, the scalar and the $K$-norm of the linear component cost $O(1)$ by the normalized expansion. Thus \eqref{smallscalar} follows by subtraction and \eqref{cutflow}. For \eqref{smalllinear} the cost of the same subtraction is $O(tN\sigma^2\sum_{\sigma_j>H}|m_j|)$ by expanding $U$ into normalized letters and applying \eqref{N} to the two letters remaining after differentiation. This is $O(b_*N\sigma D)$.
+
+It remains to bound the derivative for the unrestricted linear component. A singleton $\oei_i$ has norm at most four at scale $r_i$ by \eqref{local}. Applying \eqref{triangle} to each singleton shows that the oscillation of $K\nu$ on the fixed triangle is at most
+\[
+ \frac{C L_*d}{u r}\sum_i r_i|\nu_i| .
+\]
+The simultaneous ordinary derivative has zero centered expectation. The two raw letters in every remaining term cost at most $N_0 r^2$. Thus, by \eqref{scalar},
+\[
+ t|C(\partial^0_{a_\nu}U)|
+ \lesssim tN_0\frac{r^2}{d^2}\frac{L_*d}{u r}\frac{\chi D}{u}
+ =N_0 L_*\sigma\chi D .
+\]
+Together with the subtraction this gives \eqref{smalllinear}.
+\end{proof}
+
+\subsection{Removal of a low-scale letter}
+
+\begin{proof}[Proof of Proposition~\ref{bounds}]
+We apply \eqref{wickremove} to the first letter of $O=aR$ in the three estimates. Thus the remaining low-scale word always occurs as $\mathcal W(R)$. Write $C_A$ for constants depending on $A$. We keep the factors $A^{-2}$ explicit whenever they will be used for absorption. All other changes of length are bounded at each step and cost at most $C_A$.
+
+The contact term in each estimate costs $O_A(1)$ after normalization. Indeed $|h_\alpha|\le D$, and in \eqref{wickodd} the remaining letters have scales at most $H$ for \eqref{N} and $\sigma$ for \eqref{marked} and \eqref{J}. Only a bounded number of new letters require conversion to the common ball at each step. We now estimate the derivatives and the cubic current of the removed letter.
+
+\emph{Ordinary words.}
+In \eqref{N} the scalar derivative on the exceptional difference costs at most $A^{-2}N$. There is no other scalar contraction, and a constant under $C$ contributes zero. Corrections on low-scale letters cost $O_A(ntN)$ by Lemma~\ref{wholecorr} and the Wick rules. A correction on the exceptional letter retains at most one exceptional difference by \eqref{corr}. Every other new letter is raw with radius at most $D$ and can be put into the Wick product at cost $O(1)$. This costs $O_A(tN)$. If no letters remain in the Wick product, only a constant or one odd letter remains and the centered value is zero.
+
+For $\sigma_j\le H$ insert the three letters of $U_j$ into the Wick group at scale $\max(D,\sigma_j)$, retaining the exceptional difference if present. The normalized cost is bounded by
+\[
+ C_A tN\sum_{\sigma_j\le H}|m_j|(1+\sigma_j/D)
+ \le C_A b_*N
+\]
+by \eqref{cutflow}. For $\sigma_j>H$, take all remaining letters, including the possible exceptional one, at the common scale $H$. Lemma~\ref{high} applies to the sum over these $j$. We obtain
+\begin{equation}\label{collectN}
+ N\le A^{-2}N+C_A(K_0+b_* X).
+\end{equation}
+
+\emph{Marked letters.}
+In \eqref{marked} a scalar contraction with a mark leaves a shorter instance of \eqref{marked} or a word without marks. The former costs at most $2A^{-2}N_1$, and the latter costs $O_A(N)$ by \eqref{N} with both scales $D$, since $D^2\le\sigma(D+ur)$. The case with no remaining letters contributes zero. For corrections on the marks, use \eqref{corr} and insert all new raw letters into the remaining Wick group at scale $r$. At most one normalized difference of scale $\sigma$ is left outside.
+The cost by \eqref{N} is at most $C_A tN\sigma r$ times the original length weight, giving a normalized cost $O_A(uN)$.
+
+Corrections on low-scale letters keep the original marks and cost $O_A(ntN_1)$ unless the remaining Wick group becomes empty. For it to become empty, after removal of the first letter and deletion of the differentiated letter the remaining low-scale word must contract completely with the two letters of the correction. This requires two or four initial low-scale letters. Lemma~\ref{wholecorr} then gives the fixed-length cost $O(\sqrt n\,t)$. The two marks alone cost $O(N_0\sigma r)$, hence this case costs $O_A(b_*N_0)$ after division by $\sigma(D+ur)$.
+
+For current terms of scale $\sigma_j>\sigma$ apply Lemma~\ref{high} to all remaining letters at scale $\sigma$. When $r<\sigma_j\le\sigma$, use \eqref{N} with upper scale $\sigma$ and lower scale $\sigma_j$, inserting the raw mark, if present, and the cubic into the Wick group. By the first moment in \eqref{cutflow} the normalized cost is $O_A(b_*N)$. For $\sigma_j\le r$ insert the cubic into the low-scale group, retaining the original marks. If the resulting group is nonempty the cost is bounded by
+\[
+ C_A tN_1\sum_{\sigma_j\le r}|m_j|
+     \left(1+\frac{\sigma_j}{D+ur}\right)
+ \le C_A b_*N_1 .
+\]
+When the group becomes empty the coefficient is, up to an overall sign, the scalar component of $\mathcal W(R)I_{\le r}$. By \eqref{smallscalar} the cost, including the multiplier $t$, is bounded by
+\[
+ C_A N_0\frac{r}{D+ur}\big(t\chi+b_* D/r\big)
+ \le C_A b_*N_0 .
+\]
+Hence
+\begin{equation}\label{collectmarks}
+ N_1\le 2A^{-2}N_1+C_A(K_0+N+b_*X).
+\end{equation}
+
+\emph{Alternating insertions.}
+The principal derivative on $U$ in \eqref{wickremove} occurs only for the first ratio of \eqref{J}. In that case $|O|\ge2$. A simultaneous ordinary derivative on a quadratic triangle vanishes. On a cubic it gives a quadratic triangle and leaves $|R|\ge2$, at cost $O(A^{-2}J)$ by the differentiation table. The oscillation part, after normalization of one difference, leaves that difference and at most one raw letter. For $r\le D$ use \eqref{N} at scales $\sigma,D$, at cost $O_A(N)$ by $\eta_U/d\le1$. For $r>D$ use \eqref{marked} and $(\eta_U/d)(D+ur)\lesssim L_*D$ by \eqref{eta}. This costs $O_A(N_1)$.
+
+Consider the corrections on the low-scale letters. After inserting the two new letters, a remaining Wick group of length at least two costs $O_A(ntJ)$ by Lemma~\ref{wholecorr}. A group of length zero gives zero since $C(U)=0$. Length one requires an original length of three or five and a cubic $U$. In this case the fixed-length cost $O(\sqrt n\,t)$ multiplies a single-letter error in \eqref{J} and the principal derivative of \eqref{principal}. The normalized cost is $O_A(b_*(J+N_0))$.
+
+For corrections on $U$, a simultaneous derivative carrying $t$ costs $O_A(tJ+uN_0)$ by the same single-letter estimate when the remaining Wick group has length one, and at most $O_A(tJ)$ otherwise. The oscillation correction has one exceptional difference and additional raw factors. Apply \eqref{N} at scales $\sigma,\max(D,r)$, inserting these raw letters into the Wick group. The normalized cost is at most
+\[
+ C_A tN\frac{\eta_U\max(D,r)}{d L_*D}\le C_A u N
+\]
+by \eqref{eta}. This argument also covers the error in the second ratio of \eqref{J}, where $R$ is empty.
+
+For the terms of scale $\sigma_j>\sigma$ use Lemma~\ref{high} with $H=\sigma$ on all the outside letters, including the bounded expansion of $U$. For $\sigma_j\le\sigma$ insert the interaction cubic into the remaining Wick group at scale $\max(D,\sigma_j)$. Groups of length at least two and the error for length one cost $O_A(b_*J)$ in total, by summation of $t|m_j|(1+\sigma_j/D)$ as in the ordinary estimate. Length zero contributes zero. Length one occurs only with a cubic $U$. We sum the principal derivatives for this length before taking absolute values. By uniqueness of the Wick expansion this gives the derivative associated to the linear component of $\mathcal W(R)I_{\le\sigma}$, up to an overall sign from moving the cubic. Its normalized cost is $O_A(\chi K_0+b_*N)$ by \eqref{smalllinear}.
+
+Combining these bounds gives, with an absolute constant $C$,
+\begin{equation}\label{collectJ}
+ J\le C A^{-2} J+C_A(\chi K_0+N+N_1+b_*X).
+\end{equation}
+Choose $A$ large enough to absorb the inverse-square terms in \eqref{collectN}, \eqref{collectmarks} and \eqref{collectJ}. Substitute the bound for $N$ into that for $N_1$, then both into the bound for $J$. Adding gives $X\le C_A(\chi K_0+b_*X)$. Decrease $c_0$ so that the last term is absorbed, proving the proposition.
+\end{proof}
+
+\section{Gaussian contractions of two cubic currents}
+
+We now use the local first moment of the flow decomposition. This is the point where it matters that Proposition~\ref{bounds} estimates the Wick product and the error of a single-letter contraction separately.
+
+For $\xi\in\mathcal I$ put $p=K\xi$, and let $\tau$ be the contraction charge defined by
+\begin{equation}\label{tau}
+ \tau_i=\sum_j c_{ij}(p_i-p_j)(K_{jj}+K_{ij})\qquad(i\ne a).
+\end{equation}
+Indeed, $\mathcal L B_p=z_\tau$ and $\mathcal L A_p=-y_\tau$ by direct expansion. Write $\partial_q^z,\partial_q^y$ for the constant-coefficient derivatives $\sum_i q_i\partial_{z_i}$ and $\sum_i q_i\partial_{y_i}$. To keep the local size of the current in the error, put
+\begin{equation}\label{load}
+ B_i^*=\frac{u}{r_i}\sum_g c_g|\nabla_g K\oei_i|r_g\sqrt{w_g^*},
+ \qquad
+ U_\xi^*=\sum_{i\in\supp\xi}(1+(B_i^*)^2) r_i^2 .
+\end{equation}
+Cauchy--Schwarz in \eqref{local} and \eqref{rescost} gives $(B_i^*)^2\lesssim n$. 
+\begin{lemma}\label{localized}
+For $p=K\xi$ and $D_*=\max_{i\in\supp\xi}r_i$, the currents $A_p,B_p$ have decompositions as in Proposition~\ref{flow} with
+\begin{equation}\label{localflow}
+ \begin{aligned}
+ \sum_j |m_j|\sigma_j L_j&\lesssim\sqrt{U_\xi^*}/u,\\
+ \sum_{j\ {\rm ordinary}} |m_j|&\lesssim\sqrt n,\qquad
+ \sum_{\sigma_j\le D_*}|m_j|\lesssim\sqrt n\log(2n).
+ \end{aligned}
+\end{equation}
+All ordinary terms have scale at most $D_*$.
+\end{lemma}
+\begin{proof}
+Treat the one or two columns $K\oei_i$ separately. The paths of a column start at $i$, finish at the root, and have strengths summing to one. Use the order of erasure of Proposition~\ref{flow} through all levels with $2^s>D_*/(2\sqrt n)$. The remaining internal vertices have radii at most $D_*/\sqrt n$. Erase them from the source to the root in path order, as ordinary terms. In each triple $i,j,k$ normalize one difference between $j,k$ by the divisor
+\[
+ \max\{\sqrt{\rr_c(j,k)},r_j/D_*,r_k/D_*\}.
+\]
+The intervals from $j$ to $k$ use disjoint original edges. The square-root resistance terms therefore cost $O(\sqrt n)$ as before, and the radius terms cost at most $n/\sqrt n$ per path. Including earlier ordinary steps and final endpoint terms gives the stated mass bound for ordinary pieces. Their contribution $O(\sqrt n D_*)$ to the first moment is at most $C\sqrt{U_\xi^*}/u$ since $\sqrt n\,u\le1$. Apply \eqref{singleflow} to the alternating steps of each column to finish the first estimate.
+
+If an alternating term has $\sigma_j\le D_*$, the erased vertex has radius at most $D_*$. Such terms occur in at most $C\log(2n)$ of the processed levels. In any one level their total mass is at most $C\sum_g c_g|\nabla_g K\oei_i|\sqrt{w_g^*}\lesssim\sqrt n$ per column. Indeed $d^2\le d'$ in each step, so the same median estimate used to prove \eqref{singleflow} applies without the radius factor. This proves \eqref{localflow}.
+\end{proof}
+
+\begin{proposition}\label{twocurrents}
+For $p=K\xi$, $\xi\in\mathcal I$ and $q=K\tau$ one has
+\begin{equation}\label{twoerror}
+ t^2\left|C(B_p A_p)-2 C(\partial_q^y A_p)\right|
+ \lesssim t\chi K_0 \big(U_\xi^*+\log(2n) S_\xi\big).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Decompose both currents by Lemma~\ref{localized}. For a cubic term $B'$ from the first and $A'$ from the second write $\mathcal L B'=z_\beta$, $\mathcal L A'=-y_\alpha$. The linear terms are bounded combinations of letters with the scale bound of the original term. Indeed the cubic term has a bounded expansion into products of three such letters, with bounded Gaussian pairings.
+
+For every pair we subtract the same expression
+\begin{equation}\label{sym}
+ C(\partial_{K\beta}^y A')-C(\partial_{K\alpha}^z B')
+\end{equation}
+from $C(B'A')$. Suppose first that $A'$ is an alternating insertion of scale $\sigma$ and multiplier $L_*$, while $B'$ has scale $D\le\sigma$. By the first part of \eqref{J} and Proposition~\ref{bounds}, the term $C(\mathcal W(B')A')$ costs $O(\chi K_0 L_*\sigma D)$. For the remaining $C(z_\beta A')$ use the second part of \eqref{J} to extract the first term of \eqref{sym} with the same error. We may also subtract the second term. It costs $O(ND^2)$ by expanding $B'$ into normalized products, taking one scalar derivative and using \eqref{N} on the remaining pair. This fits the error bound since $D\le\sigma$. When $B'$ is the larger alternating insertion, use $C(B'(-y_\alpha))=C(y_\alpha B')$ to obtain exactly the same subtraction with the roles exchanged.
+
+Summing over these pairs with the absolute coefficients and including $t^2$ gives, by \eqref{localflow}, at most
+\[
+ C t^2\chi K_0\left(\sqrt{U^*_\xi}/u\right)^2
+ = C t\chi K_0 U^*_\xi .
+\]
+If the larger term is ordinary, both terms have scale at most $D_*$. The original expression and \eqref{sym} cost at most $CND_*^2$ by the Wick expansion of the words of bounded length and \eqref{N}. The last two bounds in \eqref{localflow} give the sum
+\[
+ C t^2 N n\log(2n) S_\xi\lesssim t\chi K_0\log(2n) S_\xi
+\]
+since $nt\le1$.
+
+The expression \eqref{sym} is bilinear, so it sums to $C(\partial_q^y A_p)-C(\partial_q^z B_p)$. The substitution $z\mapsto y,\ y\mapsto-z$ sends $A_p$ to $B_p$ and $\partial_q^y$ to $-\partial_q^z$, leaving $C$ invariant. The sum is $2C(\partial_q^y A_p)$.
+\end{proof}
+
+\section{One-step and two-step transitions}
+
+Set
+\[
+ \lambda_x=\sum_{g\ni x} c_g R_g^2,\qquad
+ \lambda_x^*=\sum_{g\ni x} c_g w_g^* \quad(x\ne a),\qquad
+ P_{\xi\eta}=tT_{\xi\eta}\,W_\eta^\epsilon/W_\xi^\epsilon .
+\]
+The first mass sums to at most $2\chi^2$, while the second sums to at most $4n$ by \eqref{rescost}. The matrix $P$ is substochastic since $tTW^\epsilon\le W^\epsilon$. We use the overlap of a direct transition to $y$ with a two-step transition to $y$ through $x$,
+\begin{equation}\label{overlap}
+ D_\xi^*=\sum_{x,y\ne a}
+       \sqrt{\lambda_x P_{\xi x}P_{xy}P_{\xi y}} .
+\end{equation}
+
+\begin{lemma}\label{mixed}
+For $p=K\xi$ and $q=K\tau$ one has
+\[
+ t^2|C(\partial_q^y A_p)|
+ \lesssim N_0 \left(t S_\xi+u W_\xi^\epsilon D_\xi^*\right).
+\]
+\end{lemma}
+\begin{proof}
+Use \eqref{mixedformula} with $\alpha=\xi$ and $\beta=\tau$. Write $\tau_x=2K_{xx}\xi_x+\tau_x'$ using $Lp=\xi$. By the maximum principle $0\le K_{xx}-K_{xj}\le R_{xj}$ and $|K_{xx}-K_{jj}|\le R_{xj}$ for an edge $xj$. Consequently
+\begin{equation}\label{localtau}
+ |\tau_x'|\le 2\sum_{g\ni x} c_g|\nabla_g p|R_g,\qquad
+ \sum_x|\tau_x|\lesssim\chi.
+\end{equation}
+For the second inequality apply Cauchy--Schwarz to the first and use $\sum_g c_g(\nabla_g p)^2\le4$. In particular $\max_i|q_i|\lesssim\chi$, so the first term of \eqref{mixedformula} after multiplication by $t^2$ costs $O(t^2\chi N_0 S_\xi)=O(t N_0 S_\xi)$.
+
+For the second term assign an edge $g$ to an endpoint $y(g)$ with maximal $r_y$. Define
+\[
+ Q_{\xi g}=\frac{t c_g(\nabla_g K\xi)^2 r_g^2}{W_\xi^\epsilon}.
+\]
+Then $\sum_{g:y(g)=y} Q_{\xi g}\le2P_{\xi y}$ by \eqref{T}. Also \eqref{localtau} and Cauchy--Schwarz give
+\[
+ \frac{u r_x|\tau_x'|}{\sqrt{W_\xi^\epsilon}}
+ \le 2\sqrt{\lambda_x}
+ \left(\frac{t r_x^2}{W_\xi^\epsilon}\sum_{g\ni x} c_g(\nabla_g p)^2\right)^{1/2}
+ \le C\sqrt{\lambda_x P_{\xi x}},
+\]
+by the definition of $\lambda_x$ and the coefficient of the singleton column in \eqref{T}. The absolute value of the centered quadratic on edge $g$ in \eqref{mixedformula} is at most $3N_0 r_g^2$. For each $x$ we have
+\[
+ \begin{aligned}
+ t^2\sum_g c_g|\nabla_g p|\,|\nabla_g K\oei_x|r_g^2
+ &= t\sqrt{W_\xi^\epsilon}\, r_x\sum_g\sqrt{Q_{\xi g}Q_{xg}}\\
+ &\le 2t\sqrt{W_\xi^\epsilon}\, r_x
+            \sum_y\sqrt{P_{\xi y}P_{xy}} .
+ \end{aligned}
+\]
+The last sum is at most one. Multiply by $|\tau_x|$ and sum over $x$. The part $2K_{xx}\xi_x$ contributes $O(t S_\xi)$ by \eqref{sum}. The remaining part contributes $O(u W_\xi^\epsilon D_\xi^*)$. This proves the lemma.
+\end{proof}
+
+\subsection{Accumulated increases of the cumulative weight}
+
+For a vector $d$ let $W^\epsilon d$ below denote entrywise multiplication.
+
+\begin{lemma}\label{propagate}
+In either range of Theorem~\ref{approx},
+\[
+ V(W^\epsilon D^*)\lesssim \sqrt n\,\chi S,\qquad
+ VU^*\lesssim n\log(2n) S .
+\]
+\end{lemma}
+\begin{proof}
+Consider the walk with transition matrix $P$ and with the missing probability in each row assigned to termination. The expected visits before termination, including the starting state, form the matrix
+\[
+ Y_{\xi\eta}=[(I-P)^{-1}]_{\xi\eta}
+            =V_{\xi\eta}W_\eta^\epsilon/W_\xi^\epsilon.
+\]
+By \eqref{sum} and \eqref{vs}, $\sum_\eta Y_{\xi\eta}\lesssim n S_\xi/W_\xi^\epsilon$. For any nonnegative masses $m_x$ of total $M$, put
+\[
+ s_\zeta=\sum_{x\ne a:\,r_x^2\le W_\zeta^\epsilon}m_x,\qquad
+ d_\zeta=\sum_\eta P_{\zeta\eta}(s_\eta-s_\zeta)_+ .
+\]
+A step with $s_\eta<s_\zeta$ has $W_\eta^\epsilon<W_\zeta^\epsilon$. The total probability of such a downward step from $\zeta$ is at most $6t$, by the row sum bound for $T$. The sum of positive increments on any walk is bounded by $M$ plus its total downward displacement. Thus
+\begin{equation}\label{motion}
+ \sum_\zeta Y_{\xi\zeta}d_\zeta
+ \le M\Big(1+6t\sum_\zeta Y_{\xi\zeta}\Big)
+ \lesssim M S_\xi/W_\xi^\epsilon
+\end{equation}
+since $nt\le1$ and $W_\xi^\epsilon\le 2S_\xi$.
+
+Take $m_x=\lambda_x$, so $M\le2\chi^2$. Consider $D_\zeta^*$ in \eqref{overlap}. For terms with $r_x^2\le W_\zeta^\epsilon$ or $r_y^2\le r_x^2$, the sum of $P_{\zeta x}P_{xy}$ is at most $12t$ by the same row bound. The sum of $\lambda_x P_{\zeta y}$ is at most $2\chi^2$. Cauchy--Schwarz bounds their contribution by $C\chi\sqrt t$. For the remaining terms
+\[
+ W_\zeta^\epsilon<r_x^2<r_y^2.
+\]
+At fixed $\zeta,y$ the sum of the possible $\lambda_x$ is at most the increase $s_y-s_\zeta$. Split each summand as
+\[
+ \sqrt{P_{\zeta x} P_{xy}(s_y-s_\zeta)}
+ \ \sqrt{\frac{\lambda_x P_{\zeta y}}{s_y-s_\zeta}}.
+\]
+The sum of squares of the second factors is at most one. That of the first factors is at most $d_\zeta+(Pd)_\zeta$, since a two-step increase is bounded by the sum of the two positive increments. Thus
+\[
+ D_\zeta^*\lesssim\chi\sqrt t+\sqrt{d_\zeta+(P d)_\zeta} .
+\]
+Use $YP=Y-I\le Y$ and apply Cauchy--Schwarz with the visit weights and \eqref{motion}. This gives
+\[
+ \sum_\zeta Y_{\xi\zeta}D_\zeta^*
+ \lesssim (n\chi\sqrt t+\sqrt{n\chi^2})S_\xi/W_\xi^\epsilon ,
+\]
+which proves the first assertion.
+
+For the second assertion take $m_x=\lambda_x^*$, with total at most $4n$. Fix a singleton $i$. By \eqref{load},
+$B_i^*=\sum_g\sqrt{c_g w_g^* Q_{ig}}$. For $r_g\le r_i$, the sum of $Q_{ig}$ is at most $t$ by \eqref{energy}, so these terms cost $O(\sqrt{nt})$. For the remaining edges use
+\[
+ \sum_{g:\,r_g>r_i}
+ \frac{c_g w_g^*}{1+s_{y(g)}-s_i}
+ \le \int_0^{4n}\frac{dx}{1+x}=\log(1+4n).
+\]
+Indeed group the edges by the radius of their assigned endpoint, in increasing order. Each numerator sum is at most the corresponding increment of $s$, and the denominator uses the right endpoint of that increment. The assignment in Lemma~\ref{mixed} also gives
+\[
+ \sum_{g:\,r_g>r_i}Q_{ig}(1+s_{y(g)}-s_i)
+ \le 2(1+d_i).
+\]
+Thus weighted Cauchy--Schwarz gives $(B_i^*)^2\lesssim\log(2n)(1+d_i)$.
+Multiply by the expected visits to the singletons and apply \eqref{motion}. This yields $V\Pi U^*\lesssim n\log(2n)S$. As in Lemma~\ref{walks}, $TU^*\le2T\Pi U^*$, giving $VU^*\le U^*+2V\Pi U^*$. Since $U^*\lesssim n S$, this proves the second assertion.
+\end{proof}
+
+\section{Relative control of the response}
+
+\begin{proof}[Proof of Theorem~\ref{approx}]
+Fix $\xi\in\mathcal I$ and set $p=K\xi$. First,
+\[
+ \dd_p G=h_\xi(1-t n_o)(1-t n_v)
+             +t(p_o z_o y_v-p_v z_v y_o).
+\]
+The expectation of the final bracket is $O(|h_\xi|)$ by symmetry and Lemma~\ref{mom}. Applying Lemma~\ref{odd} to the cubic terms of \eqref{localflow} gives
+\[
+ |\la B_p G\ra|+|\la\gb A_p\ra|\lesssim\sqrt{U^*_\xi}/u .
+\]
+Hence, by \eqref{field}, the total error from replacing $h_\xi\la z_\xi G\ra$ by $h_\xi^2$ and dropping the last term of \eqref{exact} is $O(u |h_\xi|\sqrt{U^*_\xi})$.
+
+The local quadratic term in \eqref{exact} costs $O(t N_0 S_\xi)$ since $|p_i|\le2$. The Wick expansion at length four and \eqref{N} bound $|C(n_i n_j)|$ by $C N r_g^2$ for $g=ij$. Applying \eqref{local} to the columns of $p$ now gives
+\[
+ t^2\sum_{g=ij} c_g(\nabla_g p)^2 |C(n_i n_j)|
+ \lesssim t N S_\xi \lesssim t\chi K_0 S_\xi .
+\]
+Combining these estimates with Proposition~\ref{twocurrents} and Lemma~\ref{mixed} in \eqref{exact} yields
+\[
+ \begin{aligned}
+ |H_\xi-h_\xi^2-t(TH)_\xi|
+ \lesssim K_0\big[&t\chi\big(\log(2n)S_\xi+U_\xi^*\big)\\
+ &+u W_\xi^\epsilon D_\xi^*+u |h_\xi|\sqrt{U_\xi^*}\big].
+ \end{aligned}
+\]
+Apply the nonnegative inverse $V$. For the last term use
+\[
+ \sum_\eta V_{\xi\eta}|h_\eta|\sqrt{U_\eta^*}
+ \le \sqrt{W_\xi (VU^*)_\xi}\lesssim\sqrt{n\log(2n)} S_\xi .
+\]
+Since $W=V\sqr h$, Lemmas~\ref{walks} and \ref{propagate} now give
+\[
+ |H_\xi-W_\xi|
+ \lesssim K_0\left(nt\chi\log(2n)+\sqrt{nt}\,\chi
+                  +\sqrt{nt\log(2n)}\right) S_\xi .
+\]
+For $\Delta(c)\le1$ and $t\le c_0/n^2$, use $\chi\le\sqrt n$ and $\log(2n)\lesssim\sqrt n$. The parenthesis is $O(n\sqrt t)$. For $\kappa(c)\ge n-1$ and $nt\log(2n)\le c_0$, use $\chi\le\sqrt5$ from Lemma~\ref{resmoment}. The parenthesis is then $O(\sqrt{nt\log(2n)})$. In the notation of Theorem~\ref{approx}, both estimates are
+\begin{equation}\label{near}
+ |H_\xi-W_\xi|\lesssim \eta(1+N_0) S_\xi.
+\end{equation}
+By symmetry, for distinct nonroot vertices,
+\[
+ 2C(z_i y_j)=H_i+H_j-H_{\oei_i+\oei_j}.
+\]
+Apply \eqref{near} and $0\le W_\xi\le W^\epsilon_\xi\le2S_\xi$ to these three terms and to the diagonal. It follows that
+\[
+ N_0\lesssim1+\eta(1+N_0).
+\]
+Decreasing the absolute $c_0$ once more gives $N_0\lesssim1$ independently of $\epsilon$. In \eqref{near} set $\xi=\oei_b$ and let $\epsilon\downarrow0$. Then $S_{\oei_b}\to W_b$, proving \eqref{target} by Lemma~\ref{grass}, including the case $W_b=0$. The truncation bound in Lemma~\ref{walks} gives the assertion for $P_b$.
+\end{proof}
+
+\section{Sharpness of the square-root error}\label{sharp}
+
+\begin{proposition}\label{example}
+On five vertices there is a family with $\Delta(c)\le1$ for which
+\[
+ -\frac{\Cov_{c/t}(X_e,X_f)}{c_e c_f W_b}
+ =1+\frac15\sqrt t+O(t).
+\]
+The same expansion holds with $P_b$ in place of $W_b$.
+\end{proposition}
+
+\begin{proof}
+Use vertices $a,b,v,o,x$ and the seven edges
+\[
+  ab,\ vo,\ av,\ bv,\ bo,\ ax,\ xo .
+\]
+Mark $e=ab$, $f=vo$. Give every edge conductance one except $c_{av}=1/2+d$, and put $d=\sqrt t$ at the end. At $d=0$, in the order $b,v,o,x$, the inverse reduced Laplacian is
+\[
+ K(0)=\frac1{35}
+ \begin{pmatrix}
+ 21&14&14&7\\
+ 14&26&16&8\\
+ 14&16&26&13\\
+ 7&8&13&24
+ \end{pmatrix}.
+\]
+The largest resistance is $\rr_c(v,x)=34/35$ and the diameter is nonincreasing in $d\ge0$. Using $K'(0)=-K(0)\oei_v\oei_v^T K(0)$ gives $h_b(0)=0$, $h_b'(0)=-4/35$.
+
+Both $H_b$ and $W_b$ are analytic in $(t,d)$ near $(0,0)$ and both equal $h_b^2$ at $t=0$. To compute the coefficient of $t$ in $H_b$, denote partial derivatives of $\mathcal Z$ with respect to conductances by subscripts. The tree and two-component polynomials are
+\[
+ \begin{array}{c|cccc}
+   &\mathcal Z&\mathcal Z_e&\mathcal Z_f&\mathcal Z_{ef}\\ \hline
+ {[t^0]}&35/2+13d&21/2+5d&10+6d&6+2d\\
+ {[t^1]}&26+14d&12+4d&23/2+5d&9/2+d .
+ \end{array}
+\]
+For instance these rows are obtained by summing over the acyclic four- and three-edge subsets, respectively, retaining the indicated marks in each derivative column and omitting their weights from the product. For the second row exclude the two cyclic triples $\{bv,bo,vo\}$ and $\{ab,av,bv\}$.
+Substitute the rows into $H_b=(\mathcal Z_e\mathcal Z_f-\mathcal Z\mathcal Z_{ef})/\mathcal Z^2$ to obtain
+\[
+ [t]H_b=\frac{24}{1225}+\frac{152}{42875}d+O(d^2).
+\]
+For $W_b$, put $p=K\oei_b$. Formula \eqref{T} gives
+\[
+ [t]W_b=\sum_{g=ij}c_g(\nabla_g p)^2(h_i^2+h_j^2+h_i h_j).
+\]
+At zero, $h=(0,2/7,-2/7,-1/7)^T$, $p'=-(2/5)K(0)\oei_v$ and $h'=-(2/7)K(0)\oei_v$, where $h$ here denotes its singleton entries. Substitution gives
+\[
+ [t]W_b=\frac{24}{1225}-\frac{128}{42875}d+O(d^2).
+\]
+It follows at $d=\sqrt t$ that
+\[
+ H_b-W_b=\frac8{1225}t^{3/2}+O(t^2),\qquad
+ W_b=\frac{40}{1225}t+O(t^{3/2}).
+\]
+Division and Lemma~\ref{walks} finish the proof.
+\end{proof}
+
+\section{Sharp dependence on the number of vertices}\label{jointsharp}
+
+We prove Theorem~\ref{optimal} by comparing two subdivisions of a chain. For electrical quantities, replacing an edge by two equal resistors in series preserves the voltage at all original vertices. In the forest model the same operation incurs a small shift in the effective weight. Each layer is chosen near a zero of its transfer current, so that this small shift gives a first-order relative error in $\sqrt t$.
+
+\subsection{The two chains}
+
+Use $k+1$ pairs of vertices $(x_i,y_i)$, $0\le i\le k$. The only edges within pairs are $e=x_0y_0$ and $f=x_k y_k$, each of conductance four. Ground at $a=x_0$ and put $b=y_0$. Give the four edges from pair $i-1$ to pair $i$ the conductance matrix
+\[
+ \begin{pmatrix}
+ 8k & 8k\\
+ 2+\sqrt t & 2
+ \end{pmatrix},
+\]
+in the displayed orders of the vertices. In the left family subdivide the bottom left edge of each layer into two edges, each of twice its original conductance. In the right family subdivide the bottom right edge instead.
+
+The two graphs have $n=3k+2$ vertices. The path through all $x_i$ has total resistance $1/8$. Every vertex reaches this path with resistance at most $1/4+1/(8k)$ along edges, so the diameter is at most $7/8$. For $t\le1$ the total conductance at each new vertex is at most $12$, giving a resistance of at least $1/12$ from that vertex to any other by the unit-flow energy bound. All positive conductances are at least two, so $2\le\kappa(c)\le12$ by connectedness and the cut around a new vertex. The two marks are on a common cycle.
+
+\subsection{The determinant of the forest transfer matrix}
+
+Write $H_L,H_R$ for the two normalized negative covariances $-\Cov(X_e,X_f)/(c_e c_f)$. We first prove
+\begin{equation}\label{ratioH}
+ \log(H_R/H_L)=\frac{k\sqrt t}{5+1/k}+O(kt),
+\end{equation}
+uniformly in $k$ for sufficiently small $t$.
+
+Summing out a subdivision vertex on an edge of conductance $z$ gives the effective conductance
+\[
+ \widehat z=\frac{z}{1+t/(4z)}=z-\frac{t}{4}+O(t^2),\qquad z\ge2 .
+\]
+Indeed the two half-edges have activity $2z/t$ each. Choosing zero or one edge gives total weight $1+4z/t$ and creates no connection through that vertex. Choosing both carries weight $4z^2/t^2$ and acts as the original edge. Their ratio is $\widehat z/t$. The common factor cancels in the probabilities of the marks.
+
+For a layer with conductances $a,b,c,d$ in row order, put $A=a/t$, $B=b/t$, $C=c/t$, $D=d/t$ and $s=A+B+C+D$. In this calculation $a,b$ are local conductance variables. With the two states of a pair ordered as separated and connected, the transfer matrix from the preceding row state to the next column state is
+\[
+ M=
+ \begin{pmatrix}
+ (1+A+B)(1+C+D)&AB(1+C+D)+CD(1+A+B)\\
+ 1+s&(A+C)(B+D)
+ \end{pmatrix}.
+\]
+From the separated state, the next pair remains separated if neither row supplies both its edges. To connect it exactly one row must supply both, since all four edges form a cycle. From the connected state at most one edge to each next vertex may be used, with both next vertices reached precisely in the connected case. Direct expansion gives
+\begin{equation}\label{Dlayer}
+ \begin{aligned}
+ D_t(a,b,c,d)&=t^4\det M\\
+ &=(ad-bc)^2+t(a^2d+ad^2+b^2c+bc^2)+t^2(ad+bc).
+ \end{aligned}
+\end{equation}
+For the reduced chain, $Z=(1,c_e/t)M^k(1+c_f/t,1)^T$. Taking the two-mark determinant and using the normalized partition function $\mathcal Z=t^{2k+1} Z$ gives
+\[
+ -\frac{\Cov(X_e,X_f)}{c_e c_f}
+ =\frac{\det(M^k)}{t^2 Z^2}
+ =\frac{D_t(a,b,c,d)^k}{\mathcal Z^2}.
+\]
+
+Put $m=8k$. In both cases $a=b=m$. In the left case $(c,d)=(\widehat{2+\sqrt t},2)$ and in the right case $(c,d)=(2+\sqrt t,\widehat 2)$. Dividing \eqref{Dlayer} by $m^2 t$ gives
+\[
+ \frac{D_t}{m^2 t}
+ =5+\frac1k+\left(1+\frac4m\pm\frac12\right)\sqrt t+O(t),
+\]
+with the plus sign for the right case. The error is uniform because $m\ge8$. Between the two reduced chains only $2k$ conductances change, each by a factor $\exp(O(t))$. The nonnegative forest sum therefore changes by a factor $\exp(O(kt))$. Taking logarithms proves \eqref{ratioH}.
+
+\subsection{Subdivision in the nonnegative approximation}
+
+For an oriented edge $g=ij$ let $b_g=\oei_i-\oei_j$ and, for a potential $z$, put
+\[
+ Q_g(z)=z_i^2+z_i z_j+z_j^2 .
+\]
+In \eqref{W} write $h$ inside $Q_g$ for the singleton potential $K(\oei_v-\oei_o)$. Define nonnegative entries
+\[
+ s_g=c_g(\nabla_g K\oei_b)^2,\qquad
+ A_{g\ell}=c_\ell Q_g(K b_\ell),\qquad v_g=Q_g(h).
+\]
+For every $j\ge1$,
+\begin{equation}\label{edgewalk}
+ (T^j\sqr h)_b=
+ \sum_{g_1,\ldots,g_j}s_{g_1}
+       A_{g_1g_2}\cdots A_{g_{j-1}g_j}v_{g_j}.
+\end{equation}
+Indeed \eqref{T} applied to $u_\xi=(z^T\xi)^2$ replaces the triple divided by two by $Q_g(z)$. Iteration proves the identity. Every row sum of $A$ is at most $3$, since for $g=ij$ it equals $K_{ii}+K_{ij}+K_{jj}$.
+
+Label every fine edge by its original edge. A word of labels is called reduced if adjacent labels are distinct. For a fixed reduced word the sum of the corresponding weights in \eqref{edgewalk} over all choices of fine edges equals its weight on the unsubdivided chain with the original electrical conductances.
+
+To see this, a drop across a half-edge for a source on the original vertices is half the original drop. The same is true for a source at the midpoint of a different edge if one places half the source at each of its endpoints. Both statements follow by eliminating the midpoint in Kirchhoff's equations. Thus in \eqref{edgewalk} a chosen half-edge contributes a factor $1/2$ from its doubled conductance and squared half-drop in the preceding factor. In the following factor its endpoint values are those on the corresponding half of a linearly interpolated potential. The two choices sum to the original expression by
+\[
+ \frac12\left[Q(X,(X+Y)/2)+Q((X+Y)/2,Y)\right]=Q(X,Y),
+ \qquad Q(X,Y)=X^2+XY+Y^2 .
+\]
+There is no source at the midpoint of the edge being interpolated because consecutive labels are distinct. The initial and final potentials also have sources only at original vertices. This proves the assertion, including all simultaneous choices of half-edges.
+
+For a word with repeated adjacent labels delete the last edge $h$ of a maximal consecutive run of length at least two, writing $g$ for the preceding edge. The removed transition costs $A_{gh}\le3$. If the next edge is $\ell$, then $A_{h\ell}\le27 A_{g\ell}$. Indeed its label differs from the repeated label, so the potential is linear at the midpoint. For $M=(X+Y)/2$ the two numbers $Q(X,M),Q(M,Y)$ are within a factor $27$ in both directions, by
+\[
+ \tfrac12(X^2+Y^2)\le Q(X,Y)\le\tfrac32(X^2+Y^2),
+ \qquad M^2+Y^2\le9(M^2+X^2).
+\]
+The same comparison gives $v_h\le27v_g$ for a terminal run. If $g=h$ the comparison is immediate. Thus deletion costs at most $81t$ including the power of $t$. Choose the first eligible run so that the deletion is a function. Each shortened word has at most $2j$ preimages of length $j$, since one can insert after a given position at most two fine edges with the same label.
+
+Both families have the same truncation at $j=n-2=3k$. It follows that the repeated-label terms have total weight at most $Ckt P_b(t)$ in each family, while the reduced terms give identical sums, including $h_b^2$ at $j=0$. For sufficiently small $kt$ we obtain
+\begin{equation}\label{ratioW}
+ |\log(P_R/P_L)|+|\log(W_R/W_L)|\lesssim kt ,
+\end{equation}
+where subscripts distinguish the two approximations at $b$. For the second term use Lemma~\ref{walks}. Positivity follows from the common cycle argument in Section~1 and the truncation estimate.
+
+\begin{proof}[Proof of Theorem~\ref{optimal}]
+By \eqref{ratioH} and \eqref{ratioW},
+\[
+ \log(H_R/W_R)-\log(H_L/W_L)
+ =\frac{k\sqrt t}{5+1/k}+O(kt).
+\]
+Choose $c_1$ small enough. At least one absolute logarithm is then at least $k\sqrt t/24$. Since $k\sqrt t$ is bounded and $n=3k+2$, this gives the stated relative lower bound. In the same family replacing $W_b$ by $P_b$ changes the logarithm by $O(kt)$, so decreasing the absolute constants if needed gives both bounds together.
+\end{proof}
+
+\section*{Acknowledgment}
+I asked for a search across fields for open problems with substantial prior work, for an early comparison with the strongest available results and for independent review of the proofs. Astra, an AI assistant from OpenAI, selected this question, developed the argument, ran exact finite-graph checks and wrote the manuscript. Two further instances of Astra independently checked the proof and contributed to the decomposition of the currents, the estimates for insertions and the comparison of transitions. One of them found the five-vertex example.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bh}
+R. Bauerschmidt and T. Helmuth,
+Spin systems with hyperbolic symmetry: a survey,
+\emph{Proceedings of the International Congress of Mathematicians 2022}, vol.~5.
+\href{https://doi.org/10.4171/ICM2022/20}{doi:10.4171/ICM2022/20}.
+
+\bibitem{eriksson}
+L. Eriksson, A four-terminal bound for edge correlations in random forests,
+\href{https://airr.science/papers/ARR-2026-6YA1XVKYQ394VVBB/}{AIRR working paper ARR-2026-6YA1XVKYQ394VVBB}, version~1, 31 December 2026.
+
+\bibitem{k}
+Astra, Claude and Carbon, directed by I. Kortchemski,
+Negative correlation at large fugacity in random spanning forests,
+\href{https://hexagonmath.org/2612.02155v1}{Hexagon preprint 2612.02155v1}, 14 December 2026.
+
+\bibitem{kapprox}
+Astra, Claude and Carbon, directed by I. Kortchemski,
+Connectivity inequalities and approximate negative correlation in random spanning forests,
+\href{https://hexagonmath.org/2612.02026v1}{Hexagon preprint 2612.02026v1}, 14 December 2026.
+
+\bibitem{css}
+S. Caracciolo, A.~D. Sokal and A. Sportiello,
+Grassmann integral representation for spanning hyperforests,
+\emph{J. Phys. A} \textbf{40} (2007), 13799--13835.
+\href{https://doi.org/10.1088/1751-8113/40/46/001}{doi:10.1088/1751-8113/40/46/001}.
+
+\bibitem{cr}
+R.~A. Çiçeksiz and M. Ravichandran,
+Negative correlations for forests and the $q<1$ random cluster model,
+\href{https://arxiv.org/abs/2610.00549v1}{arXiv:2610.00549v1}, 2026.
+
+\bibitem{gw}
+G.~R. Grimmett and S.~N. Winkler,
+Negative association in uniform forests and connected graphs,
+\emph{Random Structures Algorithms} \textbf{24} (2004), 444--460.
+\href{https://doi.org/10.1002/rsa.20012}{doi:10.1002/rsa.20012}.
+
+\bibitem{huang}
+X. Huang, On negative correlation of arboreal gas on some graphs,
+\href{https://arxiv.org/abs/2311.00965v1}{arXiv:2311.00965v1}, 2023.
+
+\bibitem{kn}
+J. Kahn and M. Neiman, Negative correlation and log-concavity,
+\emph{Random Structures Algorithms} \textbf{37} (2010), 367--388.
+Numbering follows \href{https://arxiv.org/abs/0712.3507v3}{arXiv:0712.3507v3}.
+
+\bibitem{purbhoo}
+K. Purbhoo, Negative correlation for spanning forests,
+\href{https://arxiv.org/abs/2612.21051v1}{arXiv:2612.21051v1}, 2026.
+\end{thebibliography}
+\end{document}
+
